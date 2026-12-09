@@ -8,5 +8,6 @@
   "issuer": "O'zbekiston Standartlar instituti",
   "issueDate": "2024-02-20",
   "category": "cybersecurity",
-  "order": 3
+  "order": 3,
+  "draft": true
 }

@@ -15,5 +15,16 @@
   "next": "Следующий",
   "notFoundTitle": "Страница не найдена",
   "notFoundDescription": "Запрашиваемая страница не существует или была перемещена.",
-  "footerRights": "Все права защищены."
+  "footerRights": "Все права защищены.",
+  "fill": "TO'LDIRING",
+  "sample": "Образец — подтвердите",
+  "priceLabel": "Цена",
+  "skipToContent": "Перейти к основному содержанию",
+  "author": "Охунжон Дурдиев",
+  "social": {
+    "telegram": "Новости и анонсы",
+    "youtube": "Видеоуроки",
+    "instagram": "Короткие видео",
+    "facebook": "Сообщество"
+  }
 }

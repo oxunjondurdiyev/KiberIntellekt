@@ -15,5 +15,16 @@
   "next": "Keyingi",
   "notFoundTitle": "Sahifa topilmadi",
   "notFoundDescription": "Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan.",
-  "footerRights": "Barcha huquqlar himoyalangan."
+  "footerRights": "Barcha huquqlar himoyalangan.",
+  "fill": "TO'LDIRING",
+  "sample": "Namuna — tasdiqlang",
+  "priceLabel": "Narx",
+  "skipToContent": "Asosiy mazmunga o'tish",
+  "author": "Oxunjon Durdiyev",
+  "social": {
+    "telegram": "Yangiliklar va e'lonlar",
+    "youtube": "Video darslar",
+    "instagram": "Qisqa videolar",
+    "facebook": "Hamjamiyat"
+  }
 }

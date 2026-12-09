@@ -1,13 +1,17 @@
 {
   "home": "Главная",
-  "about": "Обо мне",
+  "about": "Об авторе",
   "services": "Услуги",
   "projects": "Проекты",
-  "courses": "Онлайн-курсы",
+  "courses": "Курсы",
   "certificates": "Сертификаты",
   "contact": "Контакты",
   "openMenu": "Открыть меню",
   "closeMenu": "Закрыть меню",
   "toggleTheme": "Переключить тему",
-  "switchLanguage": "Сменить язык"
+  "switchLanguage": "Сменить язык",
+  "media": "Медиа",
+  "mainNav": "Главное меню",
+  "toLight": "Включить дневной режим",
+  "toDark": "Включить ночной режим"
 }

@@ -44,6 +44,8 @@ export const projectSchema = z.object({
   featured: z.boolean().default(false),
   order: z.number().default(0),
   publishedAt: z.iso.date(),
+  // true: namunaviy, muallif hali tasdiqlamagan kontent — saytda "Namuna" belgisi chiqadi
+  draft: z.boolean().default(false),
 });
 export type Project = z.infer<typeof projectSchema>;
 
@@ -95,7 +97,11 @@ export const courseSchema = z.object({
   coverImage: z.string().optional(),
   syllabus: z.array(moduleSchema).default([]),
   status: courseStatusSchema.default("coming-soon"),
+  // Narx matni (masalan "450 000 so'm"). Bo'sh qolsa saytda "TO'LDIRING" chiqadi.
+  price: localizedString.optional(),
   order: z.number().default(0),
+  // true: namunaviy, muallif hali tasdiqlamagan kontent — saytda "Namuna" belgisi chiqadi
+  draft: z.boolean().default(false),
 });
 export type Course = z.infer<typeof courseSchema>;
 
@@ -120,6 +126,8 @@ export const certificateSchema = z.object({
   credentialUrl: z.url().optional(),
   description: localizedString.optional(),
   order: z.number().default(0),
+  // true: namunaviy, muallif hali tasdiqlamagan kontent — saytda "Namuna" belgisi chiqadi
+  draft: z.boolean().default(false),
 });
 export type Certificate = z.infer<typeof certificateSchema>;
 
@@ -168,5 +176,30 @@ export const socialLinksSchema = z.object({
   instagram: z.url().optional(),
   facebook: z.url().optional(),
   email: z.email().optional(),
+  address: localizedString.optional(),
 });
 export type SocialLinks = z.infer<typeof socialLinksSchema>;
+
+// ---------- Media (video va maqolalar) ----------
+
+export const mediaItemSchema = z.object({
+  type: z.enum(["video", "article"]),
+  title: localizedString,
+  url: z.url().refine((value) => value.startsWith("https://"), {
+    message: "Havola https:// bilan boshlanishi kerak",
+  }),
+  publishedAt: z.iso.date().optional(),
+});
+export type MediaItem = z.infer<typeof mediaItemSchema>;
+
+export const mediaFileSchema = z.object({
+  // YouTube video ID (havoladagi v= dan keyingi 11 ta belgi)
+  featuredVideoId: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{11}$/)
+    .nullable()
+    .default(null),
+  featuredVideoTitle: localizedString.optional(),
+  items: z.array(mediaItemSchema).default([]),
+});
+export type MediaFile = z.infer<typeof mediaFileSchema>;

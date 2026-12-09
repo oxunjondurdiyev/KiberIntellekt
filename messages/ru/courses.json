@@ -17,5 +17,11 @@
   "backToCourses": "Назад к курсам",
   "lessonComingSoon": "Содержание этого урока будет добавлено позже",
   "videoLesson": "Видеоурок",
-  "textLesson": "Текстовый урок"
+  "textLesson": "Текстовый урок",
+  "categories": {
+    "ai": "Искусственный интеллект",
+    "cybersecurity": "Кибербезопасность",
+    "iso-standards": "Стандарты ISO",
+    "other": "Другое"
+  }
 }
