@@ -1,45 +1,68 @@
 {
   "hero": {
-    "eyebrow": "PhD Researcher · Institute of Standardization Lecturer · Cybersecurity Specialist",
-    "title": "Managing quality through artificial intelligence and international standards",
-    "subtitle": "I research product and service quality management based on artificial intelligence and the ISO 9001:2015, ISO/IEC 27001, and ISO/IEC 42001:2023 international standards. I teach at the Uzbekistan Institute of Standardization and work as a cybersecurity practitioner.",
-    "ctaPrimary": "View my projects",
-    "ctaSecondary": "Get in touch"
+    "badge": "Artificial intelligence · Cybersecurity · ISO standards",
+    "title": "Toward the stars: learn AI and cybersecurity in Uzbek",
+    "subtitle": "Online courses, hands-on training and consulting on ISO 9001, ISO/IEC 27001 and ISO/IEC 42001, in one place.",
+    "ctaPrimary": "Browse courses",
+    "ctaSecondary": "Get in touch",
+    "author": "Author: Oxunjon Durdiyev, PhD researcher, AI teacher and cybersecurity specialist",
+    "artLabel": "Orbits circling a neural network inside a shield"
   },
   "focusAreas": {
-    "title": "Main focus areas",
-    "subtitle": "My research and practical work spans the following areas",
+    "title": "Focus areas",
     "items": [
       {
-        "title": "Artificial Intelligence",
-        "description": "AI-driven decision-support and process automation systems"
+        "title": "Artificial intelligence",
+        "description": "AI-driven decision making and process automation"
       },
       {
         "title": "Cybersecurity",
-        "description": "Information security assurance and risk management under ISO/IEC 27001"
+        "description": "Information security and risk management with ISO/IEC 27001"
       },
       {
-        "title": "Quality Management (ISO)",
-        "description": "Quality management systems built on ISO 9001:2015 and ISO/IEC 42001:2023"
+        "title": "Quality management",
+        "description": "Management systems based on ISO 9001:2015 and ISO/IEC 42001:2023"
       },
       {
-        "title": "Education & Training",
+        "title": "Education",
         "description": "Training programs in standardization and cybersecurity"
       }
     ]
   },
-  "projectsTeaser": {
-    "title": "Featured projects",
-    "subtitle": "A sample of completed work",
-    "cta": "View all projects"
-  },
-  "coursesTeaser": {
+  "courses": {
     "title": "Online courses",
-    "subtitle": "Grow your knowledge and skills",
-    "cta": "View all courses"
+    "subtitle": "From beginner to advanced: theory, practice and a certificate.",
+    "cta": "All courses"
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "Training, consulting, audit and research collaboration for organizations.",
+    "cta": "All services"
+  },
+  "projects": {
+    "title": "Completed projects",
+    "cta": "All projects"
+  },
+  "certificates": {
+    "title": "Certificates and letters of thanks",
+    "subtitle": "A gallery of international and local certificates and letters of thanks.",
+    "cta": "Open the gallery",
+    "imageSlot": "No image uploaded"
+  },
+  "media": {
+    "title": "Videos and articles",
+    "subtitle": "YouTube lessons and the latest articles.",
+    "cta": "All materials"
   },
   "social": {
-    "title": "Follow along on social media",
-    "subtitle": "Fresh AI and cybersecurity content on the KiberIntellekt channels"
+    "title": "Social media",
+    "subtitle": "Follow new lessons and useful material on our channels."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Ask about a course, training or collaboration and we will reply soon.",
+    "email": "E-mail",
+    "telegram": "Telegram",
+    "address": "Address"
   }
 }

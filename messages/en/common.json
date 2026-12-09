@@ -15,5 +15,16 @@
   "next": "Next",
   "notFoundTitle": "Page not found",
   "notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
-  "footerRights": "All rights reserved."
+  "footerRights": "All rights reserved.",
+  "fill": "TO'LDIRING",
+  "sample": "Sample, please confirm",
+  "priceLabel": "Price",
+  "skipToContent": "Skip to main content",
+  "author": "Oxunjon Durdiyev",
+  "social": {
+    "telegram": "News and announcements",
+    "youtube": "Video lessons",
+    "instagram": "Short videos",
+    "facebook": "Community"
+  }
 }

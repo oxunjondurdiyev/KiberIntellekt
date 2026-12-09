@@ -16,7 +16,7 @@ function readProjects(): Project[] {
 
     if (!result.success) {
       throw new Error(
-        `content/projects/${file} noto'g'ri formatda: ${result.error.message}`
+        `content/projects/${file} noto'g'ri formatda: ${result.error.message}`,
       );
     }
 
@@ -43,6 +43,8 @@ export function getProjectCategories(): ProjectCategory[] {
 
 export function getFeaturedProjects(limit = 3): Project[] {
   const all = getAllProjects();
+  // Avval tanlanganlar, joy qolsa qolganlari bilan to'ldiriladi
   const featured = all.filter((p) => p.featured);
-  return (featured.length > 0 ? featured : all).slice(0, limit);
+  const rest = all.filter((p) => !p.featured);
+  return [...featured, ...rest].slice(0, limit);
 }

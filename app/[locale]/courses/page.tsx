@@ -36,18 +36,11 @@ export default async function CoursesPage({
     <div>
       <PageHero title={t("title")} subtitle={t("subtitle")} />
 
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
         <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <StaggerItem key={course.slug}>
-              <CourseCard
-                course={course}
-                locale={locale}
-                levelLabel={t(`levels.${course.level}`)}
-                statusLabel={t(`statuses.${course.status}`)}
-                durationLabel={t("durationLabel")}
-                hoursSuffix={t("hoursSuffix")}
-              />
+              <CourseCard course={course} locale={locale} />
             </StaggerItem>
           ))}
         </StaggerGroup>

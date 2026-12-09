@@ -15,7 +15,8 @@ content/
 ├── certificates/        ← har bir sertifikat — alohida fayl
 ├── services.json        ← barcha xizmatlar bitta faylda
 ├── about/cv.json        ← "Men haqimda" sahifasi
-└── social-links.json    ← Telegram/YouTube/Instagram/Facebook havolalari
+├── media.json           ← video va maqolalar (YouTube, blog havolalari)
+└── social-links.json    ← Telegram/YouTube/Instagram/Facebook havolalari, e-mail, manzil
 ```
 
 Har bir fayl ichida bir xil matn **3 tilda** (`uz`, `ru`, `en`) birga saqlanadi:
@@ -124,6 +125,8 @@ Sayt menyusi, tugmalar va sarlavhalar kabi qisqa matnlar `messages/uz/`, `messag
 
 ## 9. Aloqa formasini ishga tushirish (Web3Forms)
 
+Forma spamdan himoyalangan (yashirin "honeypot" maydoni, juda tez yuborishni rad etish, daqiqasiga bitta xabar cheklovi); Web3Forms panelida qo'shimcha hCaptcha ham yoqish mumkin.
+
 Hozircha aloqa formasi "hozircha sozlanmoqda" degan xabar ko'rsatadi, chunki u hali ulanmagan. Ishga tushirish uchun:
 
 1. [web3forms.com](https://web3forms.com) saytiga kirib, bepul ro'yxatdan o'ting (faqat elektron pochtangiz kerak).
@@ -137,7 +140,55 @@ Shundan so'ng forma orqali kelgan xabarlar to'g'ridan-to'g'ri sizning elektron p
 
 ---
 
-## 10. Tez-tez uchraydigan xatolar
+## 10. "TO'LDIRING" va "Namuna — tasdiqlang" belgilari
+
+Saytda punktir ramkali moviy belgilar hali to'ldirilmagan yoki siz tasdiqlamagan joylarni ko'rsatadi. Ular haqiqiy ma'lumot kiritilgach o'zi yo'qoladi:
+
+| Belgi | Qayerda | Qanday yo'qotiladi |
+|---|---|---|
+| `Namuna — tasdiqlang` | kurs, loyiha, sertifikat kartalari | Faylni tekshirib, to'g'rilab, `"draft": true` qatorini o'chiring (yoki `false` qiling). Namuna kerak bo'lmasa faylning o'zini o'chiring. |
+| `Narx: TO'LDIRING` | kurs kartasi | Kurs fayliga `"price": { "uz": "...", "ru": "...", "en": "..." }` qo'shing. |
+| `TO'LDIRING` (ijtimoiy tarmoq, e-mail, Telegram, manzil) | bosh sahifa, Media, Aloqa | `content/social-links.json` ga tegishli maydonni qo'shing (pastga qarang). |
+| `YouTube video havolasi: TO'LDIRING`, `Sarlavha: TO'LDIRING` | Video va maqolalar | `content/media.json` ni to'ldiring (pastga qarang). |
+
+**`content/social-links.json` namunasi** (faqat o'zingizning haqiqiy manzillaringizni yozing; keraksiz maydonni qoldirib keting):
+
+```json
+{
+  "telegram": "https://t.me/KANAL_NOMI",
+  "youtube": "https://youtube.com/@KANAL_NOMI",
+  "instagram": "https://instagram.com/PROFIL_NOMI",
+  "facebook": "https://facebook.com/SAHIFA_NOMI",
+  "email": "pochta@example.com",
+  "address": { "uz": "Shahar", "ru": "Город", "en": "City" }
+}
+```
+
+**`content/media.json` namunasi:**
+
+```json
+{
+  "featuredVideoId": "XXXXXXXXXXX",
+  "featuredVideoTitle": { "uz": "...", "ru": "...", "en": "..." },
+  "items": [
+    {
+      "type": "video",
+      "title": { "uz": "...", "ru": "...", "en": "..." },
+      "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}
+```
+
+- `featuredVideoId` — YouTube havolasidagi `v=` dan keyingi 11 ta belgi. Video sahifada faqat ijro tugmasi bosilganda yuklanadi.
+- `type` — `"video"` yoki `"article"`. `url` albatta `https://` bilan boshlansin.
+
+**Tarjimalar haqida:** rus va ingliz tilidagi interfeys matnlari (`messages/ru/`, `messages/en/`) mashina tarjimasi — nashrdan oldin ko'zdan kechiring.
+
+---
+
+## 11. Tez-tez uchraydigan xatolar
 
 - **JSON'da vergul yoki qavs unutilsa** — sayt qurilishi (build) xato bilan to'xtaydi va aniq qaysi faylda, qaysi maydonda xato borligini ko'rsatadi. Xavotir olmang — bu ishlab chiquvchiga (yoki Claude Code'ga) yuboriladigan xato xabari, saytga hech narsa buzilgan holda chiqmaydi.
 - **3 tildan birini yozishni unutish** — xuddi shunday, build xato beradi. Har doim `uz`, `ru`, `en` — uchalasini ham to'ldiring.

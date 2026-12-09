@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { navItems } from "./nav-items";
+import { footerNavItems } from "./nav-items";
+import { Logo } from "./logo";
 import { SocialLinks } from "@/components/shared/social-links";
 
 export async function Footer() {
@@ -9,24 +10,25 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border/60 bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-border bg-background">
+      <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="font-display text-lg font-bold text-foreground">
-              {tCommon("siteName")}
-            </p>
+            <Logo />
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               {tCommon("tagline")}
             </p>
           </div>
 
-          <nav className="flex flex-col gap-2 text-sm">
-            {navItems.map((item) => (
+          <nav
+            aria-label={tCommon("siteName")}
+            className="grid grid-cols-2 gap-x-6 text-sm"
+          >
+            {footerNavItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground"
               >
                 {t(item.key)}
               </Link>
@@ -38,8 +40,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border/60 pt-6 text-xs text-muted-foreground">
-          © {year} {tCommon("siteName")}. {tCommon("footerRights")}
+        <div className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
+          © {year} {tCommon("siteName")} · {tCommon("author")}.{" "}
+          {tCommon("footerRights")}
         </div>
       </div>
     </footer>

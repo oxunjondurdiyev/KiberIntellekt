@@ -1,0 +1,13 @@
+{
+  "title": "Video va maqolalar",
+  "subtitle": "YouTube darslari va so'nggi maqolalar bir joyda.",
+  "videoFill": "YouTube video havolasi: TO'LDIRING",
+  "playVideo": "Videoni ijro etish",
+  "itemFill": "Sarlavha: TO'LDIRING",
+  "types": {
+    "video": "Video",
+    "article": "Maqola"
+  },
+  "emptyState": "Materiallar tez orada qo'shiladi.",
+  "youtubeNotice": "Video YouTube'dan yuklanadi; ijro tugmasini bosganingizdan keyingina YouTube'ga ulanadi."
+}

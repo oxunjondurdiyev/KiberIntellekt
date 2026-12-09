@@ -9,7 +9,9 @@ import {
   ListFilter,
   X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { CoverImage } from "@/components/shared/cover-image";
+import { FillMark } from "@/components/shared/fill-mark";
 import type { Certificate, CertificateCategory } from "@/lib/content/schemas";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -43,6 +45,7 @@ export function CertificateGallery({
   previousLabel: string;
   nextLabel: string;
 }) {
+  const tCommon = useTranslations("common");
   const [active, setActive] = useState<CertificateCategory | "all">("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -51,7 +54,7 @@ export function CertificateGallery({
       active === "all"
         ? certificates
         : certificates.filter((c) => c.category === active),
-    [certificates, active]
+    [certificates, active],
   );
 
   const current = openIndex !== null ? filtered[openIndex] : null;
@@ -63,24 +66,22 @@ export function CertificateGallery({
         return (i + delta + filtered.length) % filtered.length;
       });
     },
-    [filtered.length]
+    [filtered.length],
   );
 
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
-        <ListFilter
-          size={16}
-          className="mr-1 shrink-0 text-muted-foreground"
-        />
+        <ListFilter size={16} className="mr-1 shrink-0 text-muted-foreground" />
         <button
           type="button"
           onClick={() => setActive("all")}
+          aria-pressed={active === "all"}
           className={cn(
-            "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+            "min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
             active === "all"
               ? "border-primary bg-primary text-primary-foreground"
-              : "border-border text-foreground/70 hover:bg-secondary"
+              : "border-border text-foreground/70 hover:bg-secondary",
           )}
         >
           {allLabel}
@@ -90,11 +91,12 @@ export function CertificateGallery({
             key={category}
             type="button"
             onClick={() => setActive(category)}
+            aria-pressed={active === category}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+              "min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
               active === category
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-border text-foreground/70 hover:bg-secondary"
+                : "border-border text-foreground/70 hover:bg-secondary",
             )}
           >
             {categoryLabels[category]}
@@ -103,18 +105,19 @@ export function CertificateGallery({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-16 text-center text-muted-foreground">
-          {emptyLabel}
-        </p>
+        <p className="mt-16 text-center text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <div key={active} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={active}
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {filtered.map((cert, index) => (
             <button
               key={cert.slug}
               type="button"
               onClick={() => setOpenIndex(index)}
               className="card-hover group overflow-hidden rounded-2xl border border-border bg-card text-left"
-              aria-label={openLargeLabel}
+              aria-label={`${openLargeLabel}: ${cert.title[locale]}`}
             >
               <CoverImage
                 src={cert.image}
@@ -131,6 +134,9 @@ export function CertificateGallery({
                 <p className="mt-1 text-sm text-muted-foreground">
                   {cert.issuer}
                 </p>
+                {cert.draft && (
+                  <FillMark className="mt-3">{tCommon("sample")}</FillMark>
+                )}
               </div>
             </button>
           ))}

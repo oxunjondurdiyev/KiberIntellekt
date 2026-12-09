@@ -15,7 +15,12 @@
     "ru": "В рамках проекта была разработана модель машинного обучения для сбора и анализа показателей качества на основе требований ISO 9001:2015 и раннего выявления отклонений. Система принимает данные процессов в реальном времени, сравнивает их с историческими трендами и автоматически уведомляет менеджера по качеству.",
     "en": "This project developed a machine learning model to collect and analyze quality indicators based on ISO 9001:2015 requirements and detect deviations at an early stage. The system ingests process data in real time, compares it against historical trends, and automatically notifies the quality manager."
   },
-  "technologies": ["Python", "ISO 9001:2015", "Machine Learning", "Power BI"],
+  "technologies": [
+    "Python",
+    "ISO 9001:2015",
+    "Machine Learning",
+    "Power BI"
+  ],
   "category": "iso-quality-management",
   "result": {
     "uz": "Nomuvofiqliklarni aniqlash vaqti sezilarli darajada qisqardi va sifat hisobotlari avtomatlashtirildi.",
@@ -24,5 +29,6 @@
   },
   "featured": true,
   "order": 1,
-  "publishedAt": "2024-03-01"
+  "publishedAt": "2024-03-01",
+  "draft": true
 }

@@ -17,5 +17,11 @@
   "backToCourses": "Kurslarga qaytish",
   "lessonComingSoon": "Bu dars kontenti tez orada qo'shiladi",
   "videoLesson": "Video dars",
-  "textLesson": "Matnli dars"
+  "textLesson": "Matnli dars",
+  "categories": {
+    "ai": "Sun'iy intellekt",
+    "cybersecurity": "Kiberxavfsizlik",
+    "iso-standards": "ISO standartlari",
+    "other": "Boshqa"
+  }
 }

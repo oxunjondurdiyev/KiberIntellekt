@@ -17,5 +17,11 @@
   "backToCourses": "Back to courses",
   "lessonComingSoon": "This lesson's content will be added soon",
   "videoLesson": "Video lesson",
-  "textLesson": "Text lesson"
+  "textLesson": "Text lesson",
+  "categories": {
+    "ai": "Artificial intelligence",
+    "cybersecurity": "Cybersecurity",
+    "iso-standards": "ISO standards",
+    "other": "Other"
+  }
 }

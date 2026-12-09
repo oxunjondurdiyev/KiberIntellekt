@@ -19,6 +19,13 @@ Dasturchi bo'lmagan foydalanuvchilar uchun: yangi loyiha, kurs yoki sertifikat q
 - **React Hook Form + Zod** — aloqa formasi va kontent validatsiyasi
 - **Web3Forms** — aloqa formasi (backend talab qilmaydi)
 
+## Xavfsizlik
+
+- `proxy.ts` har bir so'rovga nonce asosidagi qat'iy Content-Security-Policy qo'yadi (shu sababli sahifalar dinamik render qilinadi).
+- `next.config.ts` qolgan sarlavhalarni qo'shadi: HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- Yangi tashqi manba (analitika, video, rasm xosti) qo'shilsa, `proxy.ts` dagi CSP ro'yxatini ham yangilang.
+- Tranzitiv bog'liqlik zaifliklari `pnpm-workspace.yaml` dagi `overrides` orqali yopilgan; `pnpm audit` ni muntazam ishga tushiring.
+
 ## Lokal ishga tushirish
 
 ```bash
