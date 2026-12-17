@@ -49,6 +49,7 @@ pnpm start
 | O'zgaruvchi | Izoh |
 |---|---|
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Aloqa formasi ishlashi uchun kerak. [web3forms.com](https://web3forms.com)da bepul ro'yxatdan o'tib oling. Bo'sh qoldirilsa, forma o'rniga "hozircha sozlanmoqda" xabari ko'rsatiladi. |
+| `NEWS_FEED_URL` | Avtopost nashr qiladigan yangiliklar lentasi (JSON) manzili. Bo'sh qoldirilsa `content/news.json` ishlatiladi. Format: `docs/deploy.md`. |
 | `NEXT_PUBLIC_SITE_URL` | Saytning haqiqiy domeni (masalan `https://kiberintellekt.uz`) — sitemap, SEO havolalari (hreflang) uchun ishlatiladi. Qo'yilmasa, placeholder domen ishlatiladi. |
 
 ## Loyiha strukturasi (qisqacha)
@@ -62,8 +63,6 @@ lib/content/       ← kontentni o'qish va tekshirish (Zod)
 docs/              ← kontent qo'shish qo'llanmasi
 ```
 
-## Deploy (Vercel)
+## Deploy
 
-1. Repozitoriyni [Vercel](https://vercel.com)ga ulang.
-2. Yuqoridagi muhit o'zgaruvchilarini Vercel loyihasi sozlamalarida (`Settings → Environment Variables`) kiriting.
-3. Har bir push avtomatik deploy qilinadi; Pull Request'lar uchun alohida "preview" havola yaratiladi — bu kontent o'zgarishlarini asosiy saytga chiqishdan oldin tekshirish uchun qulay.
+Vercel yoki o'z serveringiz (Docker) uchun to'liq qo'llanma, tekshiruv ro'yxati va yangiliklar lentasi formati: [`docs/deploy.md`](./docs/deploy.md).

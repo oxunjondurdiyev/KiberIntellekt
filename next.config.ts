@@ -21,6 +21,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // O'z serverida (Docker/VPS) ishga tushirish uchun ixcham chiqish; Vercel buni e'tiborsiz qoldiradi.
+  output: "standalone",
   poweredByHeader: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
