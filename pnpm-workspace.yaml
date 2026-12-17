@@ -3,6 +3,7 @@ ignoredBuiltDependencies:
   - unrs-resolver
 overrides:
   cross-spawn: ">=7.1.1"
+  "semver@>=6 <6.3.2": ">=6.3.2 <7"
   source-map-js: ">=1.2.2"
   "brace-expansion@<2": ">=1.1.21 <2"
   "brace-expansion@>=4": ">=5.0.12"
