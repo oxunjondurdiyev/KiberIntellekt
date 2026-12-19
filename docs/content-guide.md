@@ -16,6 +16,7 @@ content/
 ├── services.json        ← barcha xizmatlar bitta faylda
 ├── about/cv.json        ← "Men haqimda" sahifasi
 ├── media.json           ← video va maqolalar (YouTube, blog havolalari)
+├── news.json            ← yangiliklar (faqat Avtopost lentasi ulanmagan bo'lsa ishlatiladi)
 └── social-links.json    ← Telegram/YouTube/Instagram/Facebook havolalari, e-mail, manzil
 ```
 
@@ -150,6 +151,7 @@ Saytda punktir ramkali moviy belgilar hali to'ldirilmagan yoki siz tasdiqlamagan
 | `Narx: TO'LDIRING` | kurs kartasi | Kurs fayliga `"price": { "uz": "...", "ru": "...", "en": "..." }` qo'shing. |
 | `TO'LDIRING` (ijtimoiy tarmoq, e-mail, Telegram, manzil) | bosh sahifa, Media, Aloqa | `content/social-links.json` ga tegishli maydonni qo'shing (pastga qarang). |
 | `YouTube video havolasi: TO'LDIRING`, `Sarlavha: TO'LDIRING` | Video va maqolalar | `content/media.json` ni to'ldiring (pastga qarang). |
+| `Yangiliklar manbai: TO'LDIRING` | Yangiliklar | Hostingda `NEWS_FEED_URL` ni Avtopost lentasiga ulang yoki `content/news.json` ni to'ldiring. Format: [`docs/deploy.md`](./deploy.md), 4-bo'lim. |
 
 **`content/social-links.json` namunasi** (faqat o'zingizning haqiqiy manzillaringizni yozing; keraksiz maydonni qoldirib keting):
 

@@ -1,0 +1,10 @@
+.git
+.github
+.next
+node_modules
+docs
+.env*
+!.env.example
+*.md
+Dockerfile
+.dockerignore

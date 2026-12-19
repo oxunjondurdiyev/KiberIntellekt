@@ -19,6 +19,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     certificates,
     contact,
     media,
+    news,
   ] = await Promise.all([
     import(`../messages/${locale}/common.json`),
     import(`../messages/${locale}/nav.json`),
@@ -30,6 +31,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     import(`../messages/${locale}/certificates.json`),
     import(`../messages/${locale}/contact.json`),
     import(`../messages/${locale}/media.json`),
+    import(`../messages/${locale}/news.json`),
   ]);
 
   return {
@@ -45,6 +47,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       certificates: certificates.default,
       contact: contact.default,
       media: media.default,
+      news: news.default,
     },
   };
 });
