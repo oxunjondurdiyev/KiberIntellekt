@@ -197,3 +197,16 @@ Saytda punktir ramkali moviy belgilar hali to'ldirilmagan yoki siz tasdiqlamagan
 - **`slug` ikkita faylda bir xil bo'lib qolsa** — ikkinchisi ustidan yozilib ketishi mumkin. Har bir fayl uchun noyob nom tanlang.
 
 Har qanday savol yoki noaniqlik bo'lsa, ushbu faylni yoki repozitoriydagi kodni Claude Code'ga ko'rsatib, tushuntirib berishni so'rashingiz mumkin.
+
+## 12. Logotip va sayt ikoni
+
+Logotip rasm fayllaridan olinadi (manba: `logo_neon_dumaloq.png`, dumaloq neon variant). Almashtirish uchun shu nomdagi fayllarni yangisi bilan almashtiring:
+
+| Fayl | Qayerda ko'rinadi | O'lcham |
+| --- | --- | --- |
+| `components/layout/logo-mark.png` | Sayt tepasi, mobil menyu, futer (yonidagi "KiberIntellekt" yozuvi matn) | 96×96, shaffof fon |
+| `app/favicon.ico` | Brauzer yorlig'i | 16, 32, 48 |
+| `app/icon.png` | Brauzer va Android ikonasi | 192×192, shaffof fon |
+| `app/apple-icon.png` | iPhone/iPad bosh ekrani | 180×180, shaffof bo'lmagan fon (`#050b16`) |
+
+Almashtirgandan keyin saytni qayta yig'ish kerak (`pnpm build`).
