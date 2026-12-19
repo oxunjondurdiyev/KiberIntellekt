@@ -14,6 +14,8 @@ Kalitlar repozitoriyga yozilmaydi, faqat hosting sozlamalariga kiritiladi.
 | `NEXT_PUBLIC_SITE_URL` | build paytida | Saytning haqiqiy manzili (`https://...`). Sitemap, canonical va hreflang havolalari shundan yasaladi. Domen tanlangach to'ldiriladi. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | build paytida | Aloqa formasi kaliti ([web3forms.com](https://web3forms.com)). Bo'sh bo'lsa forma o'rniga "sozlanmoqda" xabari chiqadi. |
 | `NEWS_FEED_URL` | ish vaqtida | Avtopost nashr qiladigan yangiliklar lentasi manzili. Bo'sh bo'lsa `content/news.json` ishlatiladi. |
+| `SERVICES_FEED_URL` | ish vaqtida | Xizmatlar ro'yxati manbai — boshqaruv paneli ichki API manzili (5-bo'lim). Bo'sh bo'lsa yoki panel javob bermasa `content/services.json` ishlatiladi. |
+| `SERVICES_FEED_KEY` | ish vaqtida | Panel kaliti (`Authorization: Bearer ...`). Sir: faqat server sozlamalarida. |
 
 `NEXT_PUBLIC_` bilan boshlanadigan qiymatlar brauzerga chiqadi, ular sir emas. Ular o'zgarsa, saytni qayta yig'ish (build) kerak.
 
@@ -68,6 +70,8 @@ Serverda boshqa saytlar bilan umumiy Compose fayli va bitta Caddy ishlayotgan bo
     restart: unless-stopped
     environment:
       NEWS_FEED_URL: ${KIBER_NEWS_FEED_URL:-}
+      SERVICES_FEED_URL: http://boshqaruv:3000/internal/kiberintellekt/xizmatlar
+      SERVICES_FEED_KEY: ${KIBER_SERVICES_KEY:-}
     networks: [frontend]
     read_only: true
     tmpfs:
@@ -125,3 +129,13 @@ Xavfsizlik va barqarorlik:
 - Rasmlar hozircha ko'rsatilmaydi: rasm xosti ma'lum bo'lgach `proxy.ts` dagi CSP ro'yxatiga qo'shiladi.
 
 Avtopost hali lenta bermasa, vaqtincha `content/news.json` ni xuddi shu shaklda qo'lda to'ldirish mumkin.
+
+## 5. Xizmatlar manbai (boshqaruv paneli)
+
+"Xizmatlar" sahifasi va bosh sahifadagi xizmatlar bloki ro'yxatni **Oxunjon Durdiyev boshqaruvi** panelidan oladi. Xizmat panelda qo'shilsa, tahrirlansa yoki yashirilsa, saytda eng ko'pi bilan 5 daqiqada ko'rinadi — kodni o'zgartirish va qayta yig'ish shart emas.
+
+- Manzil: `SERVICES_FEED_URL`, kalit: `SERVICES_FEED_KEY` (so'rovda `Authorization: Bearer <kalit>`).
+- Panel shu serverning Docker tarmog'ida bo'lgani uchun manzil `http://boshqaruv:3000/internal/kiberintellekt/xizmatlar`. Bu yo'l tashqaridan yopiq (Caddy 404 qaytaradi).
+- `http://` faqat ichki manzillar uchun ruxsat (`localhost`, `127.0.0.1` yoki nuqtasiz Docker xizmati nomi). Tashqi manba faqat `https://`.
+- Javob `content/services.json` bilan bir xil shaklda: `slug`, `icon`, `title`/`description`/`highlights` (`uz`, `ru`, `en`), `order`.
+- Panel javob bermasa yoki format noto'g'ri bo'lsa, sayt ishlashda davom etadi va `content/services.json` dagi ro'yxatni ko'rsatadi (xato server logiga yoziladi).

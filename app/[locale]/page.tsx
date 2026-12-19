@@ -56,7 +56,7 @@ export default async function HomePage({
   const tProjects = await getTranslations({ locale, namespace: "projects" });
 
   const courses = getAllCourses().slice(0, 3);
-  const services = getAllServices().slice(0, 4);
+  const services = (await getAllServices()).slice(0, 4);
   const projects = getFeaturedProjects(3);
   const certificates = getAllCertificates().slice(0, 4);
   const social = getSocialLinks();
