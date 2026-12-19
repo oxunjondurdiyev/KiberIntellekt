@@ -43,7 +43,7 @@ export default async function ServicesPage({
 }) {
   const { locale } = (await params) as { locale: AppLocale };
   const t = await getTranslations({ locale, namespace: "services" });
-  const services = getAllServices();
+  const services = await getAllServices();
 
   return (
     <div>
