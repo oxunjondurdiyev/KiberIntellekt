@@ -198,7 +198,7 @@ Saytda punktir ramkali moviy belgilar hali to'ldirilmagan yoki siz tasdiqlamagan
 
 Har qanday savol yoki noaniqlik bo'lsa, ushbu faylni yoki repozitoriydagi kodni Claude Code'ga ko'rsatib, tushuntirib berishni so'rashingiz mumkin.
 
-## Logotip va sayt ikoni
+## 12. Logotip va sayt ikoni
 
 Logotip rasm fayllaridan olinadi (manba: `logo_neon_dumaloq.png`, dumaloq neon variant). Almashtirish uchun shu nomdagi fayllarni yangisi bilan almashtiring:
 
