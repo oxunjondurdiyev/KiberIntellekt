@@ -54,6 +54,39 @@ docker run -d --name kiberintellekt --restart unless-stopped \
 - Railway, Render kabi platformalar `Dockerfile`ni o'zi topib yig'adi; o'zgaruvchilarni platforma sozlamalarida kiriting.
 - Docker'siz: `pnpm install --frozen-lockfile && pnpm build`, so'ng `.next/static` ni `.next/standalone/.next/static` ga, `content` ni `.next/standalone/content` ga nusxalab, `node .next/standalone/server.js` (Node.js 22).
 
+### Mavjud Docker Compose va Caddy ichiga qo'shish
+
+Serverda boshqa saytlar bilan umumiy Compose fayli va bitta Caddy ishlayotgan bo'lsa, sayt alohida xizmat sifatida qo'shiladi va o'z portini tashqariga ochmaydi:
+
+```yaml
+  kiberintellekt:
+    build:
+      context: https://github.com/oxunjondurdiyev/KiberIntellekt.git#<branch>
+      args:
+        NEXT_PUBLIC_SITE_URL: ${KIBER_SITE_URL}
+        NEXT_PUBLIC_WEB3FORMS_KEY: ${KIBER_WEB3FORMS_KEY}
+    restart: unless-stopped
+    environment:
+      NEWS_FEED_URL: ${KIBER_NEWS_FEED_URL:-}
+    networks: [frontend]
+    read_only: true
+    tmpfs:
+      - /app/.next/cache:uid=1000,gid=1000
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+```
+
+```caddyfile
+{$KIBER_DOMAINS} {
+	encode zstd gzip
+	reverse_proxy kiberintellekt:3000
+}
+```
+
+- `read_only: true` bilan `/app/.next/cache` uchun `tmpfs` shart: Next.js yangiliklar keshini shu yerga yozadi.
+- Build paytida server `fonts.googleapis.com` va `registry.npmjs.org` ga chiqa olishi kerak.
+
 ## 4. Yangiliklar manbai (Avtopost bilan bitta manba)
 
 `/news` sahifasi yangiliklarni saytning o'zida saqlamaydi, tashqi lentadan o'qiydi. Shunda Avtopost nashr qilgan post saytda ham o'zi paydo bo'ladi (eng ko'pi bilan 5 daqiqa kechikish bilan).
