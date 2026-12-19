@@ -3,59 +3,65 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: oklch(98.5% 0.004 264);
-  --foreground: oklch(21% 0.02 264);
+  /* Kun rejimi — KiberIntellekt brend palitrasi (binafsha yo'q) */
+  --background: #edf4fa;
+  --foreground: #0a1b2b;
 
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(21% 0.02 264);
+  --card: rgb(255 255 255 / 0.86);
+  --card-foreground: #0a1b2b;
 
-  --primary: oklch(45% 0.19 276);
-  --primary-foreground: oklch(98% 0.005 264);
+  --primary: #0a6a96;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(94% 0.01 264);
-  --secondary-foreground: oklch(25% 0.02 264);
+  --secondary: #ffffff;
+  --secondary-foreground: #0a1b2b;
 
-  --accent: oklch(72% 0.15 202);
-  --accent-foreground: oklch(15% 0.05 202);
+  --accent: #0b84b8;
+  --accent-foreground: #ffffff;
 
-  --muted: oklch(95% 0.006 264);
-  --muted-foreground: oklch(48% 0.015 264);
+  --muted: #dde9f3;
+  --muted-foreground: #3c5469;
 
-  --destructive: oklch(58% 0.22 25);
-  --destructive-foreground: oklch(98% 0.005 264);
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(90% 0.008 264);
-  --input: oklch(90% 0.008 264);
-  --ring: oklch(45% 0.19 276);
+  --border: rgb(10 60 100 / 0.14);
+  --input: rgb(10 60 100 / 0.22);
+  --ring: #0a6a96;
+  --glow: rgb(10 106 150 / 0.14);
 
-  --radius: 0.75rem;
+  --radius: 0.5rem;
+  color-scheme: light;
 }
 
 .dark {
-  --background: oklch(15% 0.02 264);
-  --foreground: oklch(95% 0.006 264);
+  /* Tun rejimi — chuqur kosmos va muz-moviy aksent */
+  --background: #050b16;
+  --foreground: #e8f2fb;
 
-  --card: oklch(19% 0.022 264);
-  --card-foreground: oklch(95% 0.006 264);
+  --card: rgb(12 26 44 / 0.74);
+  --card-foreground: #e8f2fb;
 
-  --primary: oklch(74% 0.16 276);
-  --primary-foreground: oklch(14% 0.03 276);
+  --primary: #4fc3f7;
+  --primary-foreground: #03121e;
 
-  --secondary: oklch(25% 0.02 264);
-  --secondary-foreground: oklch(90% 0.006 264);
+  --secondary: #0a1626;
+  --secondary-foreground: #e8f2fb;
 
-  --accent: oklch(78% 0.14 202);
-  --accent-foreground: oklch(14% 0.04 202);
+  --accent: #9ee0ff;
+  --accent-foreground: #03121e;
 
-  --muted: oklch(24% 0.018 264);
-  --muted-foreground: oklch(68% 0.015 264);
+  --muted: #0d1c30;
+  --muted-foreground: #a3b7ca;
 
-  --destructive: oklch(68% 0.19 25);
-  --destructive-foreground: oklch(14% 0.02 25);
+  --destructive: #ff8a80;
+  --destructive-foreground: #1a0503;
 
-  --border: oklch(29% 0.018 264);
-  --input: oklch(29% 0.018 264);
-  --ring: oklch(74% 0.16 276);
+  --border: rgb(158 224 255 / 0.16);
+  --input: rgb(158 224 255 / 0.24);
+  --ring: #4fc3f7;
+  --glow: rgb(79 195 247 / 0.22);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -83,8 +89,13 @@
   --radius-xl: calc(var(--radius) + 0.25rem);
   --radius-2xl: calc(var(--radius) + 0.75rem);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+
+  /* Prototip breakpointlari: 1100 (burger menyu), 900 (hero 1 ustun) */
+  --breakpoint-nav: 68.75rem;
+  --breakpoint-hero: 56.25rem;
+  --color-glow: var(--glow);
 }
 
 @layer base {
@@ -146,18 +157,58 @@
 
   .card-hover {
     position: relative;
+    backdrop-filter: blur(10px);
     transition:
-      transform 220ms ease,
-      box-shadow 220ms ease,
-      border-color 220ms ease;
+      transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 350ms ease,
+      border-color 350ms ease;
   }
 
   .card-hover:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
-    box-shadow:
-      0 20px 45px -20px color-mix(in oklch, var(--primary) 35%, transparent),
-      0 8px 16px -12px oklch(0% 0 0 / 0.25);
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    box-shadow: 0 18px 48px var(--glow);
+  }
+
+  /* Kichik ekranda gorizontal karusel (640px dan past) */
+  @media (max-width: 639.98px) {
+    .rail {
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 84%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+    }
+    .rail > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  .orbit-spin {
+    animation: orbit-spin 60s linear infinite;
+    transform-origin: 300px 300px;
+  }
+
+  .orbit-spin-reverse {
+    animation: orbit-spin 90s linear infinite reverse;
+    transform-origin: 300px 300px;
+  }
+
+  .fill-mark {
+    display: inline-flex;
+    align-items: center;
+    border: 1px dashed var(--primary);
+    color: var(--primary);
+    border-radius: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .bg-grid {
@@ -195,11 +246,7 @@
   }
 
   .bg-gradient-brand {
-    background-image: linear-gradient(
-      135deg,
-      var(--primary) 0%,
-      color-mix(in oklch, var(--primary) 55%, var(--accent)) 100%
-    );
+    background-color: var(--primary);
   }
 
   .border-gradient-brand {
@@ -235,6 +282,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }
 
@@ -332,6 +383,12 @@
   }
   to {
     height: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

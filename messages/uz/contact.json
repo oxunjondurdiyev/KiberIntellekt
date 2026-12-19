@@ -1,6 +1,6 @@
 {
   "title": "Aloqa",
-  "subtitle": "Savol yoki taklifingiz bormi? Menga yozing.",
+  "subtitle": "Savol yoki taklifingiz bormi? Bizga yozing.",
   "formTitle": "Xabar yuborish",
   "nameLabel": "Ismingiz",
   "emailLabel": "Elektron pochta",
@@ -8,7 +8,7 @@
   "messageLabel": "Xabar",
   "sendButton": "Yuborish",
   "sending": "Yuborilmoqda...",
-  "successMessage": "Xabaringiz muvaffaqiyatli yuborildi. Tez orada javob beraman!",
+  "successMessage": "Xabaringiz muvaffaqiyatli yuborildi. Tez orada javob beramiz!",
   "errorMessage": "Xabarni yuborishda xatolik yuz berdi. Iltimos, birozdan so'ng qayta urinib ko'ring.",
   "notConfiguredMessage": "Aloqa formasi hozircha sozlanmoqda. Iltimos, ijtimoiy tarmoqlar orqali bog'laning.",
   "validation": {
@@ -18,5 +18,8 @@
     "messageMin": "Xabar kamida 10 ta belgidan iborat bo'lishi kerak"
   },
   "socialTitle": "Ijtimoiy tarmoqlar",
-  "directEmailLabel": "Yoki to'g'ridan-to'g'ri yozing"
+  "directEmailLabel": "Yoki to'g'ridan-to'g'ri yozing",
+  "tooFast": "Forma juda tez yuborildi. Iltimos, bir necha soniyadan so'ng qayta urinib ko'ring.",
+  "rateLimited": "Juda ko'p urinish. Iltimos, bir daqiqadan so'ng qayta urinib ko'ring.",
+  "honeypotLabel": "Bu maydonni bo'sh qoldiring"
 }

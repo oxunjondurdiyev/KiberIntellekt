@@ -8,5 +8,6 @@
   "issuer": "PECB",
   "issueDate": "2023-06-15",
   "category": "iso-standardization",
-  "order": 1
+  "order": 1,
+  "draft": true
 }

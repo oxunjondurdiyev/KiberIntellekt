@@ -1,13 +1,17 @@
 {
   "home": "Home",
-  "about": "About",
+  "about": "About the author",
   "services": "Services",
   "projects": "Projects",
-  "courses": "Online Courses",
+  "courses": "Courses",
   "certificates": "Certificates",
   "contact": "Contact",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
   "toggleTheme": "Toggle theme",
-  "switchLanguage": "Switch language"
+  "switchLanguage": "Switch language",
+  "media": "Media",
+  "mainNav": "Main menu",
+  "toLight": "Switch to day mode",
+  "toDark": "Switch to night mode"
 }

@@ -25,8 +25,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={(event) => toggleTheme(event)}
-      aria-label={t("toggleTheme")}
-      className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-border text-foreground/80 transition-colors hover:bg-secondary"
+      aria-label={mounted ? t(isDark ? "toLight" : "toDark") : t("toggleTheme")}
+      className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
     >
       <AnimatePresence mode="wait" initial={false}>
         {mounted ? (
@@ -38,7 +38,7 @@ export function ThemeToggle() {
             transition={{ duration: 0.25 }}
             className="flex"
           >
-            {isDark ? <Moon size={18} /> : <Sun size={18} />}
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </motion.span>
         ) : (
           <span className="flex opacity-0">

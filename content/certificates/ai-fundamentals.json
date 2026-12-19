@@ -8,5 +8,6 @@
   "issuer": "Coursera",
   "issueDate": "2022-11-10",
   "category": "ai",
-  "order": 2
+  "order": 2,
+  "draft": true
 }

@@ -11,6 +11,7 @@ const staticPaths = [
   "/projects",
   "/courses",
   "/certificates",
+  "/media",
   "/contact",
 ];
 

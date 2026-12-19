@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHero } from "@/components/shared/page-hero";
 import { ContactForm } from "@/components/contact/contact-form";
+import { FillMark } from "@/components/shared/fill-mark";
 import { SocialLinks } from "@/components/shared/social-links";
 import { getSocialLinks } from "@/lib/content/social-links";
 import type { AppLocale } from "@/i18n/routing";
@@ -41,9 +42,7 @@ export default async function ContactPage({
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-5">
           <Reveal className="rounded-3xl border border-border bg-card p-8 lg:col-span-3">
-            <h2 className="font-display text-xl font-bold">
-              {t("formTitle")}
-            </h2>
+            <h2 className="font-display text-xl font-bold">{t("formTitle")}</h2>
             <div className="mt-6">
               <ContactForm />
             </div>
@@ -55,6 +54,10 @@ export default async function ContactPage({
                 {t("socialTitle")}
               </h2>
               <SocialLinks className="mt-6" />
+              {!social.telegram &&
+                !social.youtube &&
+                !social.instagram &&
+                !social.facebook && <FillMark className="mt-6" />}
 
               {social.email && (
                 <div className="mt-8 border-t border-border pt-6">

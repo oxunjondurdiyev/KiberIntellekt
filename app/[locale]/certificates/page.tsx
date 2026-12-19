@@ -48,7 +48,7 @@ export default async function CertificatesPage({
     <div>
       <PageHero title={t("title")} subtitle={t("subtitle")} />
 
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
         <CertificateGallery
           certificates={certificates}
           categories={categories}

@@ -11,8 +11,8 @@ export function Kicker({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary backdrop-blur-sm",
-        className
+        "inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-1.5 text-[13px] font-semibold text-primary backdrop-blur-sm",
+        className,
       )}
     >
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />

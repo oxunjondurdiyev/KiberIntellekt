@@ -1,0 +1,13 @@
+{
+  "title": "Видео и статьи",
+  "subtitle": "Уроки на YouTube и свежие статьи в одном месте.",
+  "videoFill": "Ссылка на YouTube: TO'LDIRING",
+  "playVideo": "Воспроизвести видео",
+  "itemFill": "Заголовок: TO'LDIRING",
+  "types": {
+    "video": "Видео",
+    "article": "Статья"
+  },
+  "emptyState": "Материалы скоро появятся.",
+  "youtubeNotice": "Видео загружается с YouTube; соединение с YouTube устанавливается только после нажатия кнопки воспроизведения."
+}

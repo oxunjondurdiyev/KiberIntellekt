@@ -1,0 +1,13 @@
+{
+  "title": "Videos and articles",
+  "subtitle": "YouTube lessons and the latest articles in one place.",
+  "videoFill": "YouTube link: TO'LDIRING",
+  "playVideo": "Play video",
+  "itemFill": "Title: TO'LDIRING",
+  "types": {
+    "video": "Video",
+    "article": "Article"
+  },
+  "emptyState": "Materials will be added soon.",
+  "youtubeNotice": "The video loads from YouTube; a connection to YouTube is made only after you press play."
+}

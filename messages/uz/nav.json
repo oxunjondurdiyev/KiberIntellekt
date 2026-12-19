@@ -1,13 +1,17 @@
 {
   "home": "Bosh sahifa",
-  "about": "Men haqimda",
+  "about": "Muallif haqida",
   "services": "Xizmatlar",
-  "projects": "Loyihalarim",
-  "courses": "Onlayn kurslar",
+  "projects": "Loyihalar",
+  "courses": "Kurslar",
   "certificates": "Sertifikatlar",
   "contact": "Aloqa",
   "openMenu": "Menyuni ochish",
   "closeMenu": "Menyuni yopish",
   "toggleTheme": "Kun/tun rejimini almashtirish",
-  "switchLanguage": "Tilni almashtirish"
+  "switchLanguage": "Tilni almashtirish",
+  "media": "Media",
+  "mainNav": "Asosiy menyu",
+  "toLight": "Kun rejimiga o'tish",
+  "toDark": "Tun rejimiga o'tish"
 }
