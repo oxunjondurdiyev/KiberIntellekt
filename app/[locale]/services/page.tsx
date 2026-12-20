@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger-group";
 import { PageHero } from "@/components/shared/page-hero";
+import { OfferCards } from "@/components/home/offer-cards";
 import { DecorativeOrbs } from "@/components/shared/decorative-orbs";
 import { getAllServices } from "@/lib/content/services";
 import type { AppLocale } from "@/i18n/routing";
@@ -50,6 +51,19 @@ export default async function ServicesPage({
       <PageHero title={t("title")} subtitle={t("subtitle")} />
 
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8">
+        <section aria-labelledby="offers-title" className="mb-16">
+          <h2
+            id="offers-title"
+            className="mb-6 font-display text-2xl font-bold tracking-tight sm:text-3xl"
+          >
+            {t("offersTitle")}
+          </h2>
+          <OfferCards locale={locale} />
+        </section>
+
+        <h2 className="mb-6 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          {t("otherTitle")}
+        </h2>
         <StaggerGroup className="grid gap-6 sm:grid-cols-2">
           {services.map((service) => {
             const Icon =
@@ -60,9 +74,9 @@ export default async function ServicesPage({
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/15 text-primary">
                     <Icon size={26} />
                   </div>
-                  <h2 className="mt-5 font-display text-xl font-bold">
+                  <h3 className="mt-5 font-display text-xl font-bold">
                     {service.title[locale]}
-                  </h2>
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {service.description[locale]}
                   </p>

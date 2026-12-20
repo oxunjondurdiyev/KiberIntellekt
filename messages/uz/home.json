@@ -1,41 +1,118 @@
 {
   "hero": {
-    "badge": "Sun'iy intellekt · Kiberxavfsizlik · ISO standartlari",
-    "title": "Yulduzlar sari: sun'iy intellekt va kiberxavfsizlikni o'zbek tilida o'rganing",
-    "subtitle": "Onlayn kurslar, amaliy treninglar va ISO 9001, ISO/IEC 27001, ISO/IEC 42001 standartlari bo'yicha konsalting — bir platformada.",
-    "ctaPrimary": "Kurslarni ko'rish",
-    "ctaSecondary": "Bog'lanish",
+    "badge": "Sun'iy intellekt · Kiberxavfsizlik · Avtomatlashtirish",
+    "titleLines": [
+      "Avtomatlashtiramiz.",
+      "AI agentlar yaratamiz."
+    ],
+    "titleAccent": "O'qitamiz.",
+    "subtitle": "KiberIntellekt o'zi qurgan Avtopost tizimini (ijtimoiy tarmoqlarga avtomatik nashr) tashkilotingiz uchun qilib beradi, biznesingizga mos AI agentlar yaratadi hamda sun'iy intellekt va kiberxavfsizlikni o'zbek tilida o'rgatadi.",
+    "ctaPrimary": "So'rov yuborish",
+    "ctaSecondary": "Takliflarni ko'rish",
     "author": "Muallif: Oxunjon Durdiyev — PhD tadqiqotchi, SI o'qituvchisi, kiberxavfsizlik mutaxassisi",
-    "artLabel": "Qalqon ichidagi neyron tarmoq atrofida aylanayotgan orbitalar"
+    "socialLabel": "Bizni kuzating"
   },
-  "focusAreas": {
-    "title": "Asosiy yo'nalishlar",
-    "items": [
+  "offers": {
+    "title": "Uchta taklif",
+    "subtitle": "Tayyor yechimni joriy qilish, yangi agent yaratish yoki o'rganish: o'zingizga keragini tanlang.",
+    "more": "Batafsil",
+    "request": "So'rov yuborish",
+    "sampleNote": "Namunaviy ko'rinish",
+    "items": {
+      "avtopost": {
+        "tag": "Tashkilotlar uchun",
+        "title": "Avtopost tizimini tashkilotingiz uchun qilib beramiz",
+        "short": "Ijtimoiy tarmoqlarga postlar jadval bo'yicha o'zi chiqadi.",
+        "lead": "KIBERINTELLEKT AVTOPOST — o'zimiz qurgan avtomatik nashr tizimi. Xuddi shunday tizimni tashkilotingiz uchun qurib, kanal va sahifalaringizga ulab, tayyor holda topshiramiz.",
+        "points": [
+          "Tizimni tashkilotingiz ehtiyojiga moslab quramiz, akkaunt va kanallaringizga ulaymiz",
+          "Postlar oldindan rejalashtiriladi va belgilangan vaqtda o'zi chiqadi",
+          "Jamoangizga tizimdan foydalanishni o'rgatamiz",
+          "Qaysi tarmoqlar ulanishi va shartlar so'rov bo'yicha aniqlanadi"
+        ]
+      },
+      "agents": {
+        "tag": "Buyurtma asosida",
+        "title": "Sun'iy intellekt agentlarini yaratib beramiz",
+        "short": "Takroriy ishlarni bajaradigan, sizning ma'lumotlaringiz bilan ishlaydigan agentlar.",
+        "lead": "AI agent — berilgan vazifani mustaqil bajaradigan dasturiy yordamchi. Uni sizning ish jarayoningiz, ma'lumotlaringiz va xavfsizlik talablaringizga moslab quramiz.",
+        "points": [
+          "Vazifani birga aniqlaymiz: agent nimani bajaradi va qayerda ishlaydi",
+          "Agentni sizning ma'lumotlaringiz va ish jarayonlaringizga moslaymiz",
+          "Xavfsizlik va ma'lumotlar maxfiyligi boshidanoq hisobga olinadi",
+          "Sinovdan o'tkazib, ishga tushiramiz va jamoangizga o'rgatamiz"
+        ],
+        "examplesLabel": "Masalan",
+        "examples": [
+          "Mijozlarga javob beruvchi yordamchi",
+          "Hujjatlar bilan ishlovchi agent",
+          "Ichki bilimlar bo'yicha maslahatchi"
+        ]
+      },
+      "education": {
+        "tag": "Ta'lim",
+        "title": "O'qishlar: kurslar va treninglar",
+        "short": "Sun'iy intellekt va kiberxavfsizlikni o'zbek tilida, amaliyot bilan o'rganing.",
+        "lead": "Yakka o'rganuvchilar uchun onlayn kurslar, tashkilotlar uchun jamoaviy treninglar.",
+        "points": [
+          "Sun'iy intellekt, kiberxavfsizlik va ISO standartlari bo'yicha kurslar",
+          "O'zbek tilida, amaliy topshiriqlar bilan",
+          "Tashkilot xodimlari uchun moslashtirilgan treninglar"
+        ],
+        "cta": "Barcha kurslar"
+      }
+    },
+    "avtopostVisual": {
+      "label": "Avtopost qanday ishlashi sxemasi: kontent kiritiladi, tizim uni jadval bo'yicha nashr qiladi",
+      "inputs": [
+        "Matn",
+        "Rasm",
+        "Video"
+      ],
+      "inputTitle": "Kontent",
+      "core": "Avtopost",
+      "queueTitle": "Nashr navbati",
+      "queue": [
+        "Rejalashtirildi",
+        "Navbatda",
+        "Nashr qilindi"
+      ]
+    },
+    "agentVisual": {
+      "label": "AI agent ishining bosqichlari sxemasi",
+      "title": "AI agent",
+      "status": "Ishlamoqda",
+      "steps": [
+        "So'rovni tushunadi",
+        "Sizning ma'lumotlaringizdan qidiradi",
+        "Javob yoki hujjatni tayyorlaydi",
+        "Kerak bo'lsa xodimga uzatadi"
+      ]
+    }
+  },
+  "process": {
+    "title": "Qanday ishlaymiz",
+    "steps": [
       {
-        "title": "Sun'iy intellekt",
-        "description": "AI asosida qaror qabul qilish va jarayonlarni avtomatlashtirish"
+        "title": "So'rov",
+        "description": "Aloqa formasi yoki Telegram orqali yozasiz."
       },
       {
-        "title": "Kiberxavfsizlik",
-        "description": "Axborot xavfsizligi va ISO/IEC 27001 asosida risklarni boshqarish"
+        "title": "Suhbat",
+        "description": "Vazifa va kutilgan natijani birga aniqlaymiz."
       },
       {
-        "title": "Sifat menejmenti",
-        "description": "ISO 9001:2015 va ISO/IEC 42001:2023 asosida boshqaruv tizimlari"
+        "title": "Bajarish",
+        "description": "Tizimni quramiz, agentni yaratamiz yoki o'quv dasturini tuzamiz."
       },
       {
-        "title": "Ta'lim",
-        "description": "Standartlashtirish va kiberxavfsizlik bo'yicha o'qitish dasturlari"
+        "title": "Topshirish",
+        "description": "Natijani topshiramiz va foydalanishni o'rgatamiz."
       }
     ]
   },
-  "courses": {
-    "title": "Onlayn kurslar",
-    "subtitle": "Boshlang'ichdan ilg'or darajagacha: nazariya, amaliy topshiriqlar va sertifikat.",
-    "cta": "Barcha kurslar"
-  },
   "services": {
-    "title": "Xizmatlar",
+    "title": "Boshqa xizmatlar",
     "subtitle": "Tashkilotlar uchun trening, konsalting, audit va ilmiy hamkorlik.",
     "cta": "Barcha xizmatlar"
   },
@@ -56,11 +133,12 @@
   },
   "social": {
     "title": "Ijtimoiy tarmoqlar",
-    "subtitle": "Yangi darslar va foydali materiallarni kanallarimizda kuzatib boring."
+    "subtitle": "Yangi darslar va foydali materiallarni kanallarimizda kuzatib boring.",
+    "follow": "Obuna bo'lish"
   },
   "contact": {
-    "title": "Aloqa",
-    "subtitle": "Kurs, trening yoki hamkorlik bo'yicha savolingizni yozing, tez orada javob beramiz.",
+    "title": "Loyihangizni muhokama qilamiz",
+    "subtitle": "Avtopost, AI agent yoki o'qish bo'yicha savolingizni yozing, tez orada javob beramiz.",
     "email": "E-mail",
     "telegram": "Telegram",
     "address": "Manzil"

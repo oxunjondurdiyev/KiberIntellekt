@@ -1,7 +1,7 @@
-// Sarlavhadagi asosiy menyu (prototip tartibida)
+// Sarlavhadagi asosiy menyu
 export const navItems = [
-  { key: "courses", href: "/courses" },
   { key: "services", href: "/services" },
+  { key: "courses", href: "/courses" },
   { key: "projects", href: "/projects" },
   { key: "certificates", href: "/certificates" },
   { key: "media", href: "/media" },
@@ -9,7 +9,7 @@ export const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
-// Futerda qo'shimcha ko'rinadigan sahifalar
+// Futer va mobil menyuda qo'shimcha ko'rinadigan sahifalar
 export const footerNavItems = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
