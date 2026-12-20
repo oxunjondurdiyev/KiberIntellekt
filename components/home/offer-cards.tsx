@@ -17,7 +17,7 @@ export async function OfferCards({ locale }: { locale: AppLocale }) {
         <li key={key}>
           <Link
             href={`/#${anchor}`}
-            className="card-hover group flex h-full flex-col gap-4 rounded-3xl border border-border bg-card p-6 sm:p-7"
+            className="card-hover group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 sm:p-7"
           >
             <span className="flex items-center justify-between">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-glow text-primary">

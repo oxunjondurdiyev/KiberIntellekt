@@ -190,34 +190,13 @@
   }
 
   .orbit-spin {
-    animation: orbit-spin 60s linear infinite;
+    animation: orbit-spin 38s linear infinite;
     transform-origin: 300px 300px;
   }
 
   .orbit-spin-reverse {
-    animation: orbit-spin 90s linear infinite reverse;
+    animation: orbit-spin 54s linear infinite reverse;
     transform-origin: 300px 300px;
-  }
-
-  /* Hero ostidagi "sayyora ufqi": ulkan doiraning yuqori yoyi */
-  .horizon {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: max(1500px, 170vw);
-    aspect-ratio: 1;
-    transform: translate(-50%, calc(100% - clamp(250px, 34vw, 430px)));
-    border-radius: 50%;
-    border-top: 1px solid color-mix(in oklch, var(--primary) 70%, transparent);
-    background: radial-gradient(
-      closest-side,
-      transparent 86%,
-      var(--glow) 100%
-    );
-    box-shadow:
-      0 -24px 90px -12px var(--glow),
-      inset 0 34px 80px -34px var(--glow);
-    pointer-events: none;
   }
 
   /* Sxemalardagi uzuq "oqim" chiziqlari */
@@ -255,6 +234,90 @@
 
   .pulse-dot {
     animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+
+  /* Bosh oyna illyustratsiyasi harakatlari */
+  .hero-layer {
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hero-art {
+    animation: hero-drift 9s ease-in-out infinite;
+  }
+
+  .hero-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-breathe 5s ease-in-out infinite;
+  }
+
+  .hero-radar {
+    transform-origin: 300px 300px;
+    animation: orbit-spin 7s linear infinite;
+  }
+
+  .hero-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: hero-ripple 5s ease-out infinite;
+  }
+
+  .hero-ripple-late {
+    animation-delay: 2.5s;
+  }
+
+  .hero-shield {
+    animation: hero-shield 4s ease-in-out infinite;
+  }
+
+  .hero-scan {
+    animation: hero-scan 4.5s ease-in-out infinite;
+  }
+
+  .hero-signal {
+    stroke-dashoffset: 18;
+    animation: hero-signal 2.7s linear infinite;
+  }
+
+  .hero-feed {
+    stroke-dashoffset: 12;
+    opacity: 0;
+    animation: hero-feed 3.6s linear infinite;
+  }
+
+  .hero-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-node 2s ease-in-out infinite;
+  }
+
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+  }
+
+  /* Hero matni: sahifa ochilganda navbat bilan chiqadi */
+  .hero-in {
+    animation: hero-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Takliflar nomlarini navbat bilan almashtiruvchi qator */
+  .word-rotator {
+    display: inline-flex;
+    height: 1.5em;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  .word-rotator > span {
+    display: flex;
+    flex-direction: column;
+    animation: rotate-words 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .word-rotator > span > span {
+    height: 1.5em;
+    white-space: nowrap;
   }
 
   .fill-mark {
@@ -463,6 +526,139 @@
   }
   50% {
     opacity: 0.35;
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-shield {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px var(--glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px var(--primary));
+  }
+}
+
+@keyframes hero-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(300px);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-signal {
+  0% {
+    stroke-dashoffset: 18;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hero-feed {
+  0% {
+    stroke-dashoffset: 12;
+    opacity: 0;
+  }
+  10%,
+  55% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-node {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate-words {
+  0%,
+  26% {
+    transform: translateY(0);
+  }
+  33%,
+  59% {
+    transform: translateY(-1.5em);
+  }
+  66%,
+  92% {
+    transform: translateY(-3em);
+  }
+  100% {
+    transform: translateY(-4.5em);
   }
 }
 

@@ -1,16 +1,19 @@
 {
   "hero": {
     "badge": "Sun'iy intellekt · Kiberxavfsizlik · Avtomatlashtirish",
-    "titleLines": [
-      "Avtomatlashtiramiz.",
-      "AI agentlar yaratamiz."
-    ],
-    "titleAccent": "O'qitamiz.",
     "subtitle": "KiberIntellekt o'zi qurgan Avtopost tizimini (ijtimoiy tarmoqlarga avtomatik nashr) tashkilotingiz uchun qilib beradi, biznesingizga mos AI agentlar yaratadi hamda sun'iy intellekt va kiberxavfsizlikni o'zbek tilida o'rgatadi.",
     "ctaPrimary": "So'rov yuborish",
     "ctaSecondary": "Takliflarni ko'rish",
     "author": "Muallif: Oxunjon Durdiyev — PhD tadqiqotchi, SI o'qituvchisi, kiberxavfsizlik mutaxassisi",
-    "socialLabel": "Bizni kuzating"
+    "socialLabel": "Bizni kuzating",
+    "title": "Yulduzlar sari: sun'iy intellekt va kiberxavfsizlikni o'zbek tilida o'rganing",
+    "artLabel": "Qalqon ichidagi neyron tarmoq atrofida aylanayotgan orbitalar",
+    "rotatorLabel": "Taklif qilamiz",
+    "rotator": [
+      "Avtopost tizimi",
+      "AI agentlar",
+      "O'qishlar"
+    ]
   },
   "offers": {
     "title": "Uchta taklif",
