@@ -271,19 +271,25 @@
     animation: hero-shield 4s ease-in-out infinite;
   }
 
-  .hero-scan {
-    animation: hero-scan 4.5s ease-in-out infinite;
+  .hero-trace {
+    animation: hero-trace 6s linear infinite;
+  }
+
+  .hero-core-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-breathe 3s ease-in-out infinite;
+  }
+
+  .hero-core-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: orbit-spin 12s linear infinite;
   }
 
   .hero-signal {
-    stroke-dashoffset: 18;
+    stroke-dashoffset: 22;
     animation: hero-signal 2.7s linear infinite;
-  }
-
-  .hero-feed {
-    stroke-dashoffset: 12;
-    opacity: 0;
-    animation: hero-feed 3.6s linear infinite;
   }
 
   .hero-node {
@@ -301,23 +307,16 @@
     animation: hero-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* Takliflar nomlarini navbat bilan almashtiruvchi qator */
+  /* Takliflar nomlari: ustma-ust turadi va navbat bilan ko'rinadi */
   .word-rotator {
-    display: inline-flex;
-    height: 1.5em;
-    overflow: hidden;
-    line-height: 1.5;
+    display: inline-grid;
   }
 
   .word-rotator > span {
-    display: flex;
-    flex-direction: column;
-    animation: rotate-words 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-  }
-
-  .word-rotator > span > span {
-    height: 1.5em;
+    grid-area: 1 / 1;
     white-space: nowrap;
+    opacity: 0;
+    animation: rotate-words 9s ease-in-out infinite;
   }
 
   .fill-mark {
@@ -407,6 +406,14 @@
 
   .card-hover:hover {
     transform: none;
+  }
+
+  .word-rotator > span {
+    animation: none;
+  }
+
+  .word-rotator > span:first-child {
+    opacity: 1;
   }
 }
 
@@ -572,41 +579,21 @@
   }
 }
 
-@keyframes hero-scan {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(300px);
-    opacity: 0;
+@keyframes hero-trace {
+  to {
+    stroke-dashoffset: -100;
   }
 }
 
 @keyframes hero-signal {
   0% {
-    stroke-dashoffset: 18;
-  }
-  60%,
-  100% {
-    stroke-dashoffset: -100;
-  }
-}
-
-@keyframes hero-feed {
-  0% {
-    stroke-dashoffset: 12;
+    stroke-dashoffset: 22;
     opacity: 0;
   }
-  10%,
-  55% {
+  10% {
     opacity: 1;
   }
-  65%,
+  55%,
   100% {
     stroke-dashoffset: -100;
     opacity: 0;
@@ -645,20 +632,19 @@
 }
 
 @keyframes rotate-words {
-  0%,
-  26% {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  4%,
+  30% {
+    opacity: 1;
     transform: translateY(0);
   }
-  33%,
-  59% {
-    transform: translateY(-1.5em);
-  }
-  66%,
-  92% {
-    transform: translateY(-3em);
-  }
+  34%,
   100% {
-    transform: translateY(-4.5em);
+    opacity: 0;
+    transform: translateY(-0.5em);
   }
 }
 
