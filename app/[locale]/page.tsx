@@ -11,6 +11,7 @@ import {
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/reveal";
+import { HeroArt } from "@/components/home/hero-art";
 import { OfferCards } from "@/components/home/offer-cards";
 import {
   AgentVisual,
@@ -124,7 +125,7 @@ export default async function HomePage({
   const projects = getFeaturedProjects(3);
   const certificates = getAllCertificates().slice(0, 4);
   const social = getSocialLinks();
-  const heroLines = t.raw("hero.titleLines") as string[];
+  const rotatorWords = t.raw("hero.rotator") as string[];
   const avtopostPoints = t.raw("offers.items.avtopost.points") as string[];
   const agentPoints = t.raw("offers.items.agents.points") as string[];
   const agentExamples = t.raw("offers.items.agents.examples") as string[];
@@ -133,32 +134,50 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className={`${container} flex flex-col items-center gap-7 pb-10 pt-[clamp(48px,9vw,112px)] text-center`}
-        >
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground backdrop-blur-[10px]">
+      {/* Hero: asl ikki ustunli bosh oyna, harakatlar bilan */}
+      <section
+        className={`${container} grid items-center gap-[clamp(28px,5vw,48px)] pb-[clamp(40px,6vw,72px)] pt-[clamp(40px,9vw,120px)] hero:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}
+      >
+        <div className="flex flex-col gap-[26px]">
+          <p className="hero-in inline-flex items-center gap-2 self-start rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
             <span
               aria-hidden="true"
               className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]"
             />
             {t("hero.badge")}
           </p>
-          <h1 className="font-display text-[clamp(1.75rem,6.6vw,5.25rem)] font-bold leading-[1.02] tracking-tight">
-            {heroLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-            <span className="text-gradient block pb-[0.08em]">
-              {t("hero.titleAccent")}
-            </span>
+          <h1
+            className="hero-in font-display text-[clamp(2.125rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-tight"
+            style={{ animationDelay: "90ms" }}
+          >
+            {t("hero.title")}
           </h1>
-          <p className="max-w-[44em] text-lg text-muted-foreground">
+          <p
+            className="hero-in flex flex-wrap items-center gap-x-2.5 font-display text-[clamp(1.125rem,2.2vw,1.5rem)] font-semibold"
+            style={{ animationDelay: "180ms" }}
+          >
+            <span className="text-muted-foreground">
+              {t("hero.rotatorLabel")}:
+            </span>
+            <span className="sr-only">{rotatorWords.join(", ")}</span>
+            <span aria-hidden="true" className="word-rotator text-primary">
+              <span>
+                {[...rotatorWords, rotatorWords[0]].map((word, index) => (
+                  <span key={`${word}-${index}`}>{word}</span>
+                ))}
+              </span>
+            </span>
+          </p>
+          <p
+            className="hero-in max-w-[36em] text-lg text-muted-foreground"
+            style={{ animationDelay: "270ms" }}
+          >
             {t("hero.subtitle")}
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div
+            className="hero-in flex flex-wrap gap-3"
+            style={{ animationDelay: "360ms" }}
+          >
             <Link href="/contact" className={buttonPrimary}>
               {t("hero.ctaPrimary")}
               <ArrowRight size={16} aria-hidden="true" />
@@ -167,25 +186,37 @@ export default async function HomePage({
               {t("hero.ctaSecondary")}
             </Link>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
+          <div
+            className="hero-in flex flex-wrap items-center gap-3 text-sm text-muted-foreground"
+            style={{ animationDelay: "450ms" }}
+          >
             <span>{t("hero.socialLabel")}</span>
             <SocialLinks />
           </div>
-        </div>
-
-        {/* Sayyora ufqi: takliflar kartalari shu yoy ustida turadi */}
-        <div aria-hidden="true" className="horizon" />
-
-        <div
-          id="takliflar"
-          className={`${container} relative scroll-mt-28 pb-[clamp(56px,8vw,96px)] pt-[clamp(40px,7vw,88px)]`}
-        >
-          <h2 className="sr-only">{t("offers.title")}</h2>
-          <OfferCards locale={locale} />
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p
+            className="hero-in text-sm text-muted-foreground"
+            style={{ animationDelay: "540ms" }}
+          >
             {t("hero.author")}
           </p>
         </div>
+        <div className="hero-in" style={{ animationDelay: "200ms" }}>
+          <HeroArt label={t("hero.artLabel")} />
+        </div>
+      </section>
+
+      {/* Uchta taklif */}
+      <section
+        id="takliflar"
+        aria-labelledby="offers-title"
+        className={`${container} scroll-mt-28 pb-[clamp(56px,8vw,96px)]`}
+      >
+        <h2 id="offers-title" className="sr-only">
+          {t("offers.title")}
+        </h2>
+        <Reveal>
+          <OfferCards locale={locale} />
+        </Reveal>
       </section>
 
       {/* 01 — Avtopost */}

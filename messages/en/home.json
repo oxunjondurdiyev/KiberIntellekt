@@ -1,16 +1,19 @@
 {
   "hero": {
     "badge": "Artificial Intelligence · Cybersecurity · Automation",
-    "titleLines": [
-      "We automate.",
-      "We build AI agents."
-    ],
-    "titleAccent": "We teach.",
     "subtitle": "KiberIntellekt builds its own Avtopost system (automatic publishing to social networks) for your organization, creates AI agents tailored to your business, and teaches artificial intelligence and cybersecurity.",
     "ctaPrimary": "Send a request",
     "ctaSecondary": "See the offers",
     "author": "Author: Oxunjon Durdiyev — PhD researcher, AI teacher, cybersecurity specialist",
-    "socialLabel": "Follow us"
+    "socialLabel": "Follow us",
+    "title": "Toward the stars: learn AI and cybersecurity in Uzbek",
+    "artLabel": "Orbits circling a neural network inside a shield",
+    "rotatorLabel": "We offer",
+    "rotator": [
+      "Avtopost system",
+      "AI agents",
+      "Learning"
+    ]
   },
   "offers": {
     "title": "Three offers",
