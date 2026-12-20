@@ -199,6 +199,64 @@
     transform-origin: 300px 300px;
   }
 
+  /* Hero ostidagi "sayyora ufqi": ulkan doiraning yuqori yoyi */
+  .horizon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: max(1500px, 170vw);
+    aspect-ratio: 1;
+    transform: translate(-50%, calc(100% - clamp(250px, 34vw, 430px)));
+    border-radius: 50%;
+    border-top: 1px solid color-mix(in oklch, var(--primary) 70%, transparent);
+    background: radial-gradient(
+      closest-side,
+      transparent 86%,
+      var(--glow) 100%
+    );
+    box-shadow:
+      0 -24px 90px -12px var(--glow),
+      inset 0 34px 80px -34px var(--glow);
+    pointer-events: none;
+  }
+
+  /* Sxemalardagi uzuq "oqim" chiziqlari */
+  .flow-line {
+    background-image: linear-gradient(
+      to right,
+      var(--primary) 50%,
+      transparent 50%
+    );
+    background-size: 10px 1px;
+    animation: flow-x 1.2s linear infinite;
+  }
+
+  .flow-line-v {
+    background-image: linear-gradient(
+      to bottom,
+      var(--primary) 50%,
+      transparent 50%
+    );
+    background-size: 1px 8px;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 639.98px) {
+    .flow-line {
+      background-image: linear-gradient(
+        to bottom,
+        var(--primary) 50%,
+        transparent 50%
+      );
+      background-size: 1px 8px;
+      animation-name: flow-y;
+    }
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+
   .fill-mark {
     display: inline-flex;
     align-items: center;
@@ -383,6 +441,28 @@
   }
   to {
     height: 0;
+  }
+}
+
+@keyframes flow-x {
+  to {
+    background-position: 10px 0;
+  }
+}
+
+@keyframes flow-y {
+  to {
+    background-position: 0 8px;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }
 

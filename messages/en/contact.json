@@ -21,5 +21,10 @@
   "directEmailLabel": "Or email directly",
   "tooFast": "The form was submitted too quickly. Please try again in a few seconds.",
   "rateLimited": "Too many attempts. Please try again in a minute.",
-  "honeypotLabel": "Leave this field empty"
+  "honeypotLabel": "Leave this field empty",
+  "topics": {
+    "avtopost": "Implementing the Avtopost system",
+    "agents": "Building an AI agent",
+    "education": "Learning (course or training)"
+  }
 }

@@ -26,6 +26,8 @@ type Status =
 const MIN_FILL_TIME_MS = 3000;
 const RATE_LIMIT_MS = 60_000;
 const RATE_LIMIT_KEY = "ki-contact-last-sent";
+// Takliflar tugmalari /contact?topic=... bilan keladi: mavzu oldindan to'ldiriladi
+const TOPICS = ["avtopost", "agents", "education"] as const;
 const INPUT_CLASS =
   "mt-1.5 w-full rounded-xl border border-input bg-secondary px-3.5 py-3 text-base text-foreground outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/40";
 
@@ -52,8 +54,15 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    const known = TOPICS.find((item) => item === topic);
+    if (known) setValue("subject", t(`topics.${known}`));
+  }, [setValue, t]);
 
   if (!WEB3FORMS_ACCESS_KEY) {
     return (

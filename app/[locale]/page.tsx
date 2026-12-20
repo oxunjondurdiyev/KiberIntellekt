@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import {
   ArrowRight,
   Award,
+  Check,
   FlaskConical,
   GraduationCap,
   Lightbulb,
@@ -9,13 +11,18 @@ import {
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/reveal";
-import { HeroArt } from "@/components/home/hero-art";
+import { OfferCards } from "@/components/home/offer-cards";
+import {
+  AgentVisual,
+  AvtopostVisual,
+} from "@/components/home/offer-visuals";
 import { FillMark } from "@/components/shared/fill-mark";
 import {
   SectionHeading,
   SectionLink,
 } from "@/components/shared/section-heading";
 import { SocialHub } from "@/components/shared/social-hub";
+import { SocialLinks } from "@/components/shared/social-links";
 import { ProjectCard } from "@/components/projects/project-card";
 import { CourseCard } from "@/components/courses/course-card";
 import { FeaturedVideo } from "@/components/media/featured-video";
@@ -28,7 +35,6 @@ import { getAllServices } from "@/lib/content/services";
 import { getSocialLinks } from "@/lib/content/social-links";
 import type { AppLocale } from "@/i18n/routing";
 
-const focusKeys = ["AI", "Cyber", "ISO", "Edu"];
 const serviceIcons = {
   GraduationCap,
   Lightbulb,
@@ -43,7 +49,65 @@ const buttonBase =
 const buttonPrimary = `${buttonBase} border-transparent bg-primary text-primary-foreground hover:shadow-[0_10px_34px_var(--glow)]`;
 const buttonGhost = `${buttonBase} border-border text-foreground hover:border-primary`;
 
-type FocusItem = { title: string; description: string };
+const h2Class =
+  "font-display text-[clamp(1.875rem,4vw,3rem)] font-bold leading-[1.05] tracking-tight";
+
+type ProcessStep = { title: string; description: string };
+
+function OfferKicker({
+  index,
+  children,
+}: {
+  index: number;
+  children: ReactNode;
+}) {
+  return (
+    <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-primary">
+      <span
+        aria-hidden="true"
+        className="font-display text-sm tabular-nums text-muted-foreground"
+      >
+        0{index}
+      </span>
+      <span aria-hidden="true" className="h-px w-8 bg-primary" />
+      {children}
+    </p>
+  );
+}
+
+function PointList({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-[15px]">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-glow text-primary">
+            <Check size={13} strokeWidth={2.6} aria-hidden="true" />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Aloqa sahifasiga olib boradi va formadagi mavzuni oldindan to'ldiradi. */
+function RequestLink({
+  topic,
+  children,
+}: {
+  topic: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={{ pathname: "/contact", query: { topic } }}
+      className={`${buttonPrimary} self-start`}
+    >
+      {children}
+      <ArrowRight size={16} aria-hidden="true" />
+    </Link>
+  );
+}
 
 export default async function HomePage({
   params,
@@ -60,85 +124,181 @@ export default async function HomePage({
   const projects = getFeaturedProjects(3);
   const certificates = getAllCertificates().slice(0, 4);
   const social = getSocialLinks();
-  const focusItems = t.raw("focusAreas.items") as FocusItem[];
+  const heroLines = t.raw("hero.titleLines") as string[];
+  const avtopostPoints = t.raw("offers.items.avtopost.points") as string[];
+  const agentPoints = t.raw("offers.items.agents.points") as string[];
+  const agentExamples = t.raw("offers.items.agents.examples") as string[];
+  const educationPoints = t.raw("offers.items.education.points") as string[];
+  const processSteps = t.raw("process.steps") as ProcessStep[];
 
   return (
     <>
       {/* Hero */}
-      <section
-        className={`${container} grid items-center gap-[clamp(28px,5vw,48px)] pb-[clamp(40px,7vw,96px)] pt-[clamp(40px,9vw,120px)] hero:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}
-      >
-        <div className="flex flex-col gap-[26px]">
-          <p className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
+      <section className="relative overflow-hidden">
+        <div
+          className={`${container} flex flex-col items-center gap-7 pb-10 pt-[clamp(48px,9vw,112px)] text-center`}
+        >
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground backdrop-blur-[10px]">
             <span
               aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]"
+              className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]"
             />
             {t("hero.badge")}
           </p>
-          <h1 className="font-display text-[clamp(2.125rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-tight">
-            {t("hero.title")}
+          <h1 className="font-display text-[clamp(1.75rem,6.6vw,5.25rem)] font-bold leading-[1.02] tracking-tight">
+            {heroLines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+            <span className="text-gradient block pb-[0.08em]">
+              {t("hero.titleAccent")}
+            </span>
           </h1>
-          <p className="max-w-[36em] text-lg text-muted-foreground">
+          <p className="max-w-[44em] text-lg text-muted-foreground">
             {t("hero.subtitle")}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/courses" className={buttonPrimary}>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/contact" className={buttonPrimary}>
               {t("hero.ctaPrimary")}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/contact" className={buttonGhost}>
+            <Link href="/#takliflar" className={buttonGhost}>
               {t("hero.ctaSecondary")}
             </Link>
           </div>
-          <p className="text-sm text-muted-foreground">{t("hero.author")}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
+            <span>{t("hero.socialLabel")}</span>
+            <SocialLinks />
+          </div>
         </div>
-        <HeroArt label={t("hero.artLabel")} />
+
+        {/* Sayyora ufqi: takliflar kartalari shu yoy ustida turadi */}
+        <div aria-hidden="true" className="horizon" />
+
+        <div
+          id="takliflar"
+          className={`${container} relative scroll-mt-28 pb-[clamp(56px,8vw,96px)] pt-[clamp(40px,7vw,88px)]`}
+        >
+          <h2 className="sr-only">{t("offers.title")}</h2>
+          <OfferCards locale={locale} />
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            {t("hero.author")}
+          </p>
+        </div>
       </section>
 
-      {/* Asosiy yo'nalishlar */}
+      {/* 01 — Avtopost */}
       <section
-        aria-labelledby="focus-title"
-        className={`${container} pb-[clamp(56px,8vw,96px)]`}
+        id="avtopost"
+        aria-labelledby="avtopost-title"
+        className="scroll-mt-24 border-t border-border"
       >
-        <h2 id="focus-title" className="sr-only">
-          {t("focusAreas.title")}
-        </h2>
-        <div className="rail grid gap-4 sm:grid-cols-2 nav:grid-cols-4">
-          {focusItems.map((item, index) => (
-            <div
-              key={item.title}
-              className="card-hover flex flex-col gap-2.5 rounded-2xl border border-border bg-card p-6"
-            >
-              <span className="font-display text-[15px] font-bold text-primary">
-                {focusKeys[index % focusKeys.length]}
-              </span>
-              <h3 className="font-display text-xl font-bold tracking-tight">
-                {item.title}
-              </h3>
-              <p className="text-[15px] text-muted-foreground">
-                {item.description}
-              </p>
-            </div>
-          ))}
+        <div
+          className={`${section} grid items-center gap-10 nav:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] nav:gap-16`}
+        >
+          <Reveal className="flex flex-col gap-5">
+            <OfferKicker index={1}>
+              {t("offers.items.avtopost.tag")}
+            </OfferKicker>
+            <h2 id="avtopost-title" className={h2Class}>
+              {t("offers.items.avtopost.title")}
+            </h2>
+            <p className="text-[17px] text-muted-foreground">
+              {t("offers.items.avtopost.lead")}
+            </p>
+            <PointList items={avtopostPoints} />
+            <RequestLink topic="avtopost">{t("offers.request")}</RequestLink>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <AvtopostVisual
+              label={t("offers.avtopostVisual.label")}
+              inputTitle={t("offers.avtopostVisual.inputTitle")}
+              inputs={t.raw("offers.avtopostVisual.inputs") as string[]}
+              core={t("offers.avtopostVisual.core")}
+              queueTitle={t("offers.avtopostVisual.queueTitle")}
+              queue={t.raw("offers.avtopostVisual.queue") as string[]}
+              note={t("offers.sampleNote")}
+            />
+          </Reveal>
         </div>
       </section>
 
-      {/* Onlayn kurslar */}
+      {/* 02 — AI agentlar */}
       <section
-        aria-labelledby="courses-title"
-        className="border-t border-border bg-gradient-to-b from-transparent to-secondary/55"
+        id="ai-agentlar"
+        aria-labelledby="agents-title"
+        className="scroll-mt-24 border-t border-border bg-gradient-to-b from-secondary/55 to-transparent"
+      >
+        <div
+          className={`${section} grid items-center gap-10 nav:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] nav:gap-16`}
+        >
+          <Reveal className="nav:order-2 flex flex-col gap-5">
+            <OfferKicker index={2}>{t("offers.items.agents.tag")}</OfferKicker>
+            <h2 id="agents-title" className={h2Class}>
+              {t("offers.items.agents.title")}
+            </h2>
+            <p className="text-[17px] text-muted-foreground">
+              {t("offers.items.agents.lead")}
+            </p>
+            <PointList items={agentPoints} />
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-muted-foreground">
+                {t("offers.items.agents.examplesLabel")}:
+              </span>
+              {agentExamples.map((example) => (
+                <span
+                  key={example}
+                  className="rounded-full border border-border bg-card px-3 py-1.5 font-medium"
+                >
+                  {example}
+                </span>
+              ))}
+            </div>
+            <RequestLink topic="agents">{t("offers.request")}</RequestLink>
+          </Reveal>
+          <Reveal delay={0.1} className="nav:order-1">
+            <AgentVisual
+              label={t("offers.agentVisual.label")}
+              title={t("offers.agentVisual.title")}
+              status={t("offers.agentVisual.status")}
+              steps={t.raw("offers.agentVisual.steps") as string[]}
+              note={t("offers.sampleNote")}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 03 — O'qishlar */}
+      <section
+        id="oqishlar"
+        aria-labelledby="education-title"
+        className="scroll-mt-24 border-t border-border"
       >
         <div className={`${section} flex flex-col gap-9`}>
-          <Reveal>
-            <SectionHeading
-              id="courses-title"
-              title={t("courses.title")}
-              subtitle={t("courses.subtitle")}
-              aside={
-                <SectionLink href="/courses">{t("courses.cta")}</SectionLink>
-              }
-            />
+          <Reveal className="grid items-end gap-6 nav:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] nav:gap-16">
+            <div className="flex flex-col gap-5">
+              <OfferKicker index={3}>
+                {t("offers.items.education.tag")}
+              </OfferKicker>
+              <h2 id="education-title" className={h2Class}>
+                {t("offers.items.education.title")}
+              </h2>
+              <p className="text-[17px] text-muted-foreground">
+                {t("offers.items.education.lead")}
+              </p>
+            </div>
+            <div className="flex flex-col gap-5">
+              <PointList items={educationPoints} />
+              <div className="flex flex-wrap gap-3">
+                <RequestLink topic="education">
+                  {t("offers.request")}
+                </RequestLink>
+                <Link href="/courses" className={buttonGhost}>
+                  {t("offers.items.education.cta")}
+                </Link>
+              </div>
+            </div>
           </Reveal>
           <div className="rail grid gap-5 sm:grid-cols-2 nav:grid-cols-3">
             {courses.map((course) => (
@@ -148,16 +308,46 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Xizmatlar */}
+      {/* Qanday ishlaymiz */}
+      <section
+        aria-labelledby="process-title"
+        className="border-t border-border bg-secondary/60"
+      >
+        <div className={`${section} flex flex-col gap-9`}>
+          <Reveal>
+            <SectionHeading id="process-title" title={t("process.title")} />
+          </Reveal>
+          <ol className="grid gap-4 sm:grid-cols-2 nav:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="relative flex flex-col gap-2.5 rounded-2xl border border-border bg-card p-6 backdrop-blur-[10px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-display text-[40px] font-bold leading-none text-primary/70"
+                >
+                  0{index + 1}
+                </span>
+                <h3 className="font-display text-xl font-bold tracking-tight">
+                  {step.title}
+                </h3>
+                <p className="text-[15px] text-muted-foreground">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Boshqa xizmatlar */}
       <section
         aria-labelledby="services-title"
         className={`${section} grid items-start gap-10 nav:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}
       >
         <Reveal className="flex flex-col gap-3.5 nav:sticky nav:top-[100px]">
-          <h2
-            id="services-title"
-            className="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-tight"
-          >
+          <h2 id="services-title" className={h2Class}>
             {t("services.title")}
           </h2>
           <p className="text-[17px] text-muted-foreground">
@@ -314,7 +504,7 @@ export default async function HomePage({
               subtitle={t("social.subtitle")}
             />
           </Reveal>
-          <SocialHub locale={locale} />
+          <SocialHub locale={locale} followLabel={t("social.follow")} />
         </div>
       </section>
 

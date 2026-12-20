@@ -114,6 +114,8 @@ Har bir fayl ichida bir xil matn **3 tilda** (`uz`, `ru`, `en`) birga saqlanadi:
 
 - **Xizmatlar**: `content/services.json` — bitta fayl ichida barcha xizmatlar ro'yxati. Yangi xizmat qo'shish uchun mavjud blokni nusxalab, `slug`ni almashtiring. `icon` maydoni uchun quyidagilardan birini yozing: `GraduationCap`, `Lightbulb`, `ShieldCheck`, `FlaskConical`. Serverda `SERVICES_FEED_URL` sozlangan bo'lsa, xizmatlar boshqaruv panelida tahrirlanadi va bu fayl faqat zaxira bo'lib qoladi (docs/deploy.md, 5-bo'lim).
 - **Men haqimda**: `content/about/cv.json` — bio, ta'lim, ish tajribasi, mutaxassislik sohalari, tadqiqot yo'nalishlari. Yangi ish/ta'lim joyini qo'shish uchun `education` yoki `experience` ro'yxatiga yangi blok qo'shing. Davom etayotgan ish/ta'lim uchun `"end": null` qoldiring — sayt buni avtomatik "hozirgacha" (yoki mos tilda) deb ko'rsatadi.
+- **Uchta asosiy taklif** (Avtopost tizimi, AI agentlar, o'qishlar): matnlari `messages/uz/home.json`, `messages/ru/home.json`, `messages/en/home.json` fayllarida `offers.items` ichida (`title`, `short`, `lead`, `points`). Matnni o'zgartirganda uchala tilda ham o'zgartiring. Bo'limlar tartibi va ikonlari `components/home/offers.ts` da. "So'rov yuborish" tugmasi aloqa formasidagi mavzuni o'zi to'ldiradi (`messages/<til>/contact.json` → `topics`).
+
 - **Ijtimoiy tarmoqlar**: `content/social-links.json` — bitta faylda barcha havolalar. Bu yerda o'zgartirish butun sayt bo'ylab (bosh sahifa, footer, aloqa sahifasi) avtomatik yangilanadi.
 
 ---

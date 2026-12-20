@@ -14,5 +14,11 @@
   "mainNav": "Main menu",
   "toLight": "Switch to day mode",
   "toDark": "Switch to night mode",
-  "news": "News"
+  "news": "News",
+  "cta": "Send a request",
+  "offers": "Offers",
+  "pages": "Pages",
+  "avtopost": "Avtopost system",
+  "agents": "AI agents",
+  "education": "Learning"
 }

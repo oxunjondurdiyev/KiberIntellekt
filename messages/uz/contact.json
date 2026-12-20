@@ -21,5 +21,10 @@
   "directEmailLabel": "Yoki to'g'ridan-to'g'ri yozing",
   "tooFast": "Forma juda tez yuborildi. Iltimos, bir necha soniyadan so'ng qayta urinib ko'ring.",
   "rateLimited": "Juda ko'p urinish. Iltimos, bir daqiqadan so'ng qayta urinib ko'ring.",
-  "honeypotLabel": "Bu maydonni bo'sh qoldiring"
+  "honeypotLabel": "Bu maydonni bo'sh qoldiring",
+  "topics": {
+    "avtopost": "Avtopost tizimini joriy qilish",
+    "agents": "AI agent yaratish",
+    "education": "O'qish (kurs yoki trening)"
+  }
 }

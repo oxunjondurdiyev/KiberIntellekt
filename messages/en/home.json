@@ -1,42 +1,119 @@
 {
   "hero": {
-    "badge": "Artificial intelligence · Cybersecurity · ISO standards",
-    "title": "Toward the stars: learn AI and cybersecurity in Uzbek",
-    "subtitle": "Online courses, hands-on training and consulting on ISO 9001, ISO/IEC 27001 and ISO/IEC 42001, in one place.",
-    "ctaPrimary": "Browse courses",
-    "ctaSecondary": "Get in touch",
-    "author": "Author: Oxunjon Durdiyev, PhD researcher, AI teacher and cybersecurity specialist",
-    "artLabel": "Orbits circling a neural network inside a shield"
+    "badge": "Artificial Intelligence · Cybersecurity · Automation",
+    "titleLines": [
+      "We automate.",
+      "We build AI agents."
+    ],
+    "titleAccent": "We teach.",
+    "subtitle": "KiberIntellekt builds its own Avtopost system (automatic publishing to social networks) for your organization, creates AI agents tailored to your business, and teaches artificial intelligence and cybersecurity.",
+    "ctaPrimary": "Send a request",
+    "ctaSecondary": "See the offers",
+    "author": "Author: Oxunjon Durdiyev — PhD researcher, AI teacher, cybersecurity specialist",
+    "socialLabel": "Follow us"
   },
-  "focusAreas": {
-    "title": "Focus areas",
-    "items": [
+  "offers": {
+    "title": "Three offers",
+    "subtitle": "Adopt a proven solution, build a new agent, or learn: pick what you need.",
+    "more": "Learn more",
+    "request": "Send a request",
+    "sampleNote": "Sample view",
+    "items": {
+      "avtopost": {
+        "tag": "For organizations",
+        "title": "We build the Avtopost system for your organization",
+        "short": "Posts go out to social networks on schedule, by themselves.",
+        "lead": "KIBERINTELLEKT AVTOPOST is the automatic publishing system we built ourselves. We build the same kind of system for your organization, connect it to your channels and pages, and hand it over ready to use.",
+        "points": [
+          "We build the system around your organization's needs and connect it to your accounts and channels",
+          "Posts are planned ahead and go out at the set time",
+          "We train your team to use the system",
+          "Which networks are connected, and the terms, are agreed per request"
+        ]
+      },
+      "agents": {
+        "tag": "Built to order",
+        "title": "We build artificial intelligence agents",
+        "short": "Agents that take over routine work and operate on your own data.",
+        "lead": "An AI agent is a software assistant that carries out a given task on its own. We build it around your workflow, your data, and your security requirements.",
+        "points": [
+          "We define the task together: what the agent does and where it runs",
+          "We adapt the agent to your data and workflows",
+          "Security and data privacy are considered from the start",
+          "We test it, launch it, and train your team"
+        ],
+        "examplesLabel": "For example",
+        "examples": [
+          "An assistant that answers customers",
+          "An agent that works with documents",
+          "An advisor for internal knowledge"
+        ]
+      },
+      "education": {
+        "tag": "Education",
+        "title": "Learning: courses and trainings",
+        "short": "Learn artificial intelligence and cybersecurity through practice.",
+        "lead": "Online courses for individual learners and team trainings for organizations.",
+        "points": [
+          "Courses on artificial intelligence, cybersecurity, and ISO standards",
+          "In Uzbek, with hands-on assignments",
+          "Trainings tailored to an organization's staff"
+        ],
+        "cta": "All courses"
+      }
+    },
+    "avtopostVisual": {
+      "label": "Diagram of how Avtopost works: content goes in, the system publishes it on schedule",
+      "inputs": [
+        "Text",
+        "Image",
+        "Video"
+      ],
+      "inputTitle": "Content",
+      "core": "Avtopost",
+      "queueTitle": "Publishing queue",
+      "queue": [
+        "Scheduled",
+        "In queue",
+        "Published"
+      ]
+    },
+    "agentVisual": {
+      "label": "Diagram of the steps an AI agent takes",
+      "title": "AI agent",
+      "status": "Running",
+      "steps": [
+        "Understands the request",
+        "Searches your data",
+        "Prepares an answer or a document",
+        "Hands over to a person when needed"
+      ]
+    }
+  },
+  "process": {
+    "title": "How we work",
+    "steps": [
       {
-        "title": "Artificial intelligence",
-        "description": "AI-driven decision making and process automation"
+        "title": "Request",
+        "description": "You write to us through the contact form or Telegram."
       },
       {
-        "title": "Cybersecurity",
-        "description": "Information security and risk management with ISO/IEC 27001"
+        "title": "Conversation",
+        "description": "Together we define the task and the expected result."
       },
       {
-        "title": "Quality management",
-        "description": "Management systems based on ISO 9001:2015 and ISO/IEC 42001:2023"
+        "title": "Delivery",
+        "description": "We build the system, create the agent, or design the training program."
       },
       {
-        "title": "Education",
-        "description": "Training programs in standardization and cybersecurity"
+        "title": "Handover",
+        "description": "We hand over the result and teach you to use it."
       }
     ]
   },
-  "courses": {
-    "title": "Online courses",
-    "subtitle": "From beginner to advanced: theory, practice and a certificate.",
-    "cta": "All courses"
-  },
   "services": {
-    "title": "Services",
-    "subtitle": "Training, consulting, audit and research collaboration for organizations.",
+    "title": "Other services",
+    "subtitle": "Training, consulting, audit, and research collaboration for organizations.",
     "cta": "All services"
   },
   "projects": {
@@ -44,10 +121,10 @@
     "cta": "All projects"
   },
   "certificates": {
-    "title": "Certificates and letters of thanks",
-    "subtitle": "A gallery of international and local certificates and letters of thanks.",
+    "title": "Certificates and letters of appreciation",
+    "subtitle": "A gallery of international and local certificates and letters of appreciation.",
     "cta": "Open the gallery",
-    "imageSlot": "No image uploaded"
+    "imageSlot": "Image not uploaded"
   },
   "media": {
     "title": "Videos and articles",
@@ -55,12 +132,13 @@
     "cta": "All materials"
   },
   "social": {
-    "title": "Social media",
-    "subtitle": "Follow new lessons and useful material on our channels."
+    "title": "Social networks",
+    "subtitle": "Follow new lessons and useful materials on our channels.",
+    "follow": "Follow"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Ask about a course, training or collaboration and we will reply soon.",
+    "title": "Let's discuss your project",
+    "subtitle": "Write your question about Avtopost, an AI agent, or learning, and we will reply soon.",
     "email": "E-mail",
     "telegram": "Telegram",
     "address": "Address"
