@@ -136,9 +136,9 @@ export default async function HomePage({
     <>
       {/* Hero: asl ikki ustunli bosh oyna, harakatlar bilan */}
       <section
-        className={`${container} grid items-center gap-[clamp(28px,5vw,48px)] pb-[clamp(40px,6vw,72px)] pt-[clamp(40px,9vw,120px)] hero:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}
+        className={`${container} grid items-center gap-[clamp(28px,5vw,48px)] pb-[clamp(40px,6vw,72px)] pt-[clamp(24px,3.2vw,48px)] hero:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}
       >
-        <div className="flex flex-col gap-[26px]">
+        <div className="flex flex-col gap-[22px]">
           <p className="hero-in inline-flex items-center gap-2 self-start rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
             <span
               aria-hidden="true"
@@ -147,13 +147,13 @@ export default async function HomePage({
             {t("hero.badge")}
           </p>
           <h1
-            className="hero-in font-display text-[clamp(2.125rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-tight"
+            className="hero-in font-display text-[clamp(2rem,4.4vw,3.75rem)] font-bold leading-[1.05] tracking-tight"
             style={{ animationDelay: "90ms" }}
           >
             {t("hero.title")}
           </h1>
           <p
-            className="hero-in flex flex-wrap items-center gap-x-2.5 font-display text-[clamp(1.125rem,2.2vw,1.5rem)] font-semibold"
+            className="hero-in flex flex-wrap items-baseline gap-x-2.5 font-display text-[clamp(1.125rem,2.2vw,1.5rem)] font-semibold"
             style={{ animationDelay: "180ms" }}
           >
             <span className="text-muted-foreground">
@@ -161,11 +161,11 @@ export default async function HomePage({
             </span>
             <span className="sr-only">{rotatorWords.join(", ")}</span>
             <span aria-hidden="true" className="word-rotator text-primary">
-              <span>
-                {[...rotatorWords, rotatorWords[0]].map((word, index) => (
-                  <span key={`${word}-${index}`}>{word}</span>
-                ))}
-              </span>
+              {rotatorWords.map((word, index) => (
+                <span key={word} style={{ animationDelay: `${index * 3}s` }}>
+                  {word}
+                </span>
+              ))}
             </span>
           </p>
           <p

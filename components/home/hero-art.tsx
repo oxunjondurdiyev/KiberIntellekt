@@ -2,30 +2,18 @@
 
 import { useEffect, useRef } from "react";
 
-// Neyron tarmoq tugunlari va ular orasidagi bog'lanishlar (qalqon ichida)
-const nodes = [
-  { x: 300, y: 236 },
-  { x: 258, y: 290 },
-  { x: 342, y: 290 },
-  { x: 300, y: 336 },
-] as const;
-
-const links = [
-  "M300 236 258 290",
-  "M300 236 342 290",
-  "M258 290 300 336",
-  "M342 290 300 336",
-  "M258 290H342",
-  "M300 236V336",
-] as const;
-
-// Tashqaridan qalqonga kirib keladigan "ma'lumot" chiziqlari
-const feeds = [
-  "M92 150 208 214",
-  "M508 104 392 212",
-  "M500 500 372 356",
-  "M110 520 232 350",
-] as const;
+// Qalqon ichidagi neyron tarmoq: markazdagi yadro va uning atrofidagi olti tugun
+const CORE = { x: 300, y: 284 };
+const RING_RADIUS = 56;
+const ring = Array.from({ length: 6 }, (_, index) => {
+  const angle = (Math.PI / 3) * index - Math.PI / 2;
+  return {
+    x: Math.round(CORE.x + RING_RADIUS * Math.cos(angle)),
+    y: Math.round(CORE.y + RING_RADIUS * Math.sin(angle)),
+  };
+});
+// Tashqi tugunlarni o'zaro bog'lovchi olti burchak
+const hexagon = `M${ring.map((node) => `${node.x} ${node.y}`).join("L")}Z`;
 
 const SHIELD = "M300 170 392 210v74c0 62-40 100-92 120-52-20-92-58-92-120v-74z";
 
@@ -38,8 +26,8 @@ function layer(depth: number) {
 /**
  * Bosh sahifa illyustratsiyasi: qalqon ichidagi neyron tarmoq va uning
  * atrofida aylanayotgan orbitalar. Harakatlar: orbitalar aylanadi, tugunlar
- * pulslanadi, bog'lanishlar bo'ylab signal yuguradi, qalqonni nur "skanerlaydi",
- * tashqaridan ma'lumot oqib keladi, sichqoncha harakatiga qatlamlar siljiydi.
+ * pulslanadi, ulardan yadroga signal oqadi, qalqon chegarasi bo'ylab nur aylanadi,
+ * sichqoncha harakatiga qatlamlar siljiydi.
  * Sof SVG + CSS; `prefers-reduced-motion` yoqilgan bo'lsa hammasi statik.
  */
 export function HeroArt({ label }: { label: string }) {
@@ -88,13 +76,6 @@ export function HeroArt({ label }: { label: string }) {
             <stop offset="0" stopColor="var(--primary)" stopOpacity="0.28" />
             <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="hero-scan" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--accent)" stopOpacity="0" />
-            <stop offset="1" stopColor="var(--accent)" stopOpacity="0.5" />
-          </linearGradient>
-          <clipPath id="hero-shield-clip">
-            <path d={SHIELD} />
-          </clipPath>
         </defs>
 
         {/* Orqa qatlam: halo, tashqi halqa, radar yoyi */}
@@ -170,29 +151,6 @@ export function HeroArt({ label }: { label: string }) {
           </g>
         </g>
 
-        {/* Tashqaridan qalqonga oqib keladigan ma'lumot */}
-        <g
-          className="hero-layer"
-          style={layer(14)}
-          fill="none"
-          strokeLinecap="round"
-        >
-          {feeds.map((d, index) => (
-            <g key={d}>
-              <path d={d} stroke="var(--border)" />
-              <path
-                d={d}
-                className="hero-feed"
-                stroke="var(--primary)"
-                strokeWidth="2"
-                pathLength={100}
-                strokeDasharray="12 100"
-                style={{ animationDelay: `${index * 0.9}s` }}
-              />
-            </g>
-          ))}
-        </g>
-
         {/* Qalqon va neyron tarmoq */}
         <g className="hero-layer" style={layer(20)}>
           <circle cx="300" cy="300" r="150" fill="none" stroke="var(--border)" />
@@ -201,57 +159,84 @@ export function HeroArt({ label }: { label: string }) {
             d={SHIELD}
             fill="var(--card)"
             stroke="var(--primary)"
+            strokeOpacity="0.55"
             strokeWidth="2.5"
           />
-          <g clipPath="url(#hero-shield-clip)">
-            <rect
-              className="hero-scan"
-              x="200"
-              y="110"
-              width="200"
-              height="60"
-              fill="url(#hero-scan)"
-            />
-          </g>
-          <g
+          {/* Qalqon chegarasi bo'ylab aylanib yuruvchi nur */}
+          <path
+            className="hero-trace"
+            d={SHIELD}
             fill="none"
             stroke="var(--accent)"
-            strokeWidth="2"
-            strokeOpacity="0.55"
-          >
-            {links.map((d) => (
-              <path key={d} d={d} />
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray="16 84"
+          />
+
+          {/* Bog'lanishlar: olti burchak va yadroga boruvchi nurlar */}
+          <g fill="none" stroke="var(--accent)" strokeWidth="1.5">
+            <path d={hexagon} strokeOpacity="0.35" />
+            {ring.map((node) => (
+              <path
+                key={`spoke-${node.x}-${node.y}`}
+                d={`M${node.x} ${node.y}L${CORE.x} ${CORE.y}`}
+                strokeOpacity="0.4"
+              />
             ))}
           </g>
+          {/* Tugunlardan yadroga oqayotgan signal */}
           <g
             fill="none"
             stroke="var(--accent)"
-            strokeWidth="3"
+            strokeWidth="2.5"
             strokeLinecap="round"
           >
-            {links.map((d, index) => (
+            {ring.map((node, index) => (
               <path
-                key={d}
-                d={d}
+                key={`signal-${node.x}-${node.y}`}
+                d={`M${node.x} ${node.y}L${CORE.x} ${CORE.y}`}
                 className="hero-signal"
                 pathLength={100}
-                strokeDasharray="18 100"
-                style={{ animationDelay: `${index * 0.45}s` }}
+                strokeDasharray="22 100"
+                style={{ animationDelay: `${index * 0.4}s` }}
               />
             ))}
           </g>
-          <g fill="url(#hero-core)">
-            {nodes.map((node, index) => (
-              <circle
-                key={`${node.x}-${node.y}`}
-                className="hero-node"
-                cx={node.x}
-                cy={node.y}
-                r="11"
-                style={{ animationDelay: `${index * 0.5}s` }}
-              />
-            ))}
-          </g>
+
+          {/* Tashqi tugunlar */}
+          {ring.map((node, index) => (
+            <circle
+              key={`node-${node.x}-${node.y}`}
+              className="hero-node"
+              cx={node.x}
+              cy={node.y}
+              r="6"
+              fill="var(--primary)"
+              style={{ animationDelay: `${index * 0.4}s` }}
+            />
+          ))}
+
+          {/* Yadro: sun'iy intellekt "miyasi" */}
+          <circle
+            className="hero-core-halo"
+            cx={CORE.x}
+            cy={CORE.y}
+            r="30"
+            fill="url(#hero-halo)"
+          />
+          <circle
+            className="hero-core-ring"
+            cx={CORE.x}
+            cy={CORE.y}
+            r="22"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1.5"
+            strokeDasharray="5 7"
+          />
+          <circle cx={CORE.x} cy={CORE.y} r="13" fill="url(#hero-core)" />
+          <circle cx={CORE.x} cy={CORE.y} r="5" fill="var(--accent)" />
         </g>
 
         {/* Yozuvlar */}
